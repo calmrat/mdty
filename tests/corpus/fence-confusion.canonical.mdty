@@ -1,0 +1,33 @@
+> format: mdty
+> version: 1.1
+
+# Fences
+
+```embed(md)
+a payload with a backtick-only line below
+```
+
+and after it
+```
+
+````embed(txt)
+```
+three-backtick line
+```
+````
+
+```embedded-note
+this is an ordinary fence whose id merely starts with embed
+```
+
+```templates-gallery
+likewise for template
+```
+
+```acme.pricing
+dotted id nobody registered: a prose code block
+```
+
+~~~embed(md)
+tilde fences are never structure, so this stays prose
+~~~

@@ -1,0 +1,68 @@
+# Pre-commit hooks for graphzero
+# Install: pre-commit install
+# Run all:  pre-commit run --all-files
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  # Security: Python static security analysis
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.4
+    hooks:
+      - id: bandit
+        args: ["-q", "--configfile", "../../../../pyproject.toml"]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-ast
+      - id: check-toml
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=10240"]
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: detect-private-key
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+
+  - repo: local
+    hooks:
+      - id: bash-syntax
+        name: bash syntax check
+        description: Parse every shell script with `bash -n` (no execution).
+        entry: bash -n
+        language: system
+        types: [shell]
+  - repo: local
+    hooks:
+      - id: bump-version
+        name: bump package version revision
+        description: Auto-increment the trailing -N revision when source changed.
+        entry: python3 .setup/scripts/bump_version.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+  # Local: default-lane CPU budget — the hermetic <5s policy (agents.md)
+  - repo: local
+    hooks:
+      - id: suite-under-5s
+        name: default lane inside its budget (instructions)
+        description: >-
+          Run the default pytest lane and fail when it is red, hung or over
+          its instruction budget (SUITE_BUDGET_G, a per-repo ratchet: the work
+          a lane does, which does not inflate under load). One retry guards
+          sample noise on a shared machine; SKIP=suite-under-5s bypasses.
+        entry: env SUITE_BUDGET_G=15 bash .setup/scripts/check-suite-under-5s.sh
+        language: system
+        pass_filenames: false
+        files: \.py$|^pyproject\.toml$

@@ -1,0 +1,24 @@
+%% Single-line comment — the whole line is ignored.
+<!-- A block comment, here in one line. -->
+<!-- …and here spread
+     across several lines. -->
+
+> format: mdty
+> version: 1.0
+> title: Embedded content
+> count: 1
+
+# Icons
+
+| id: int | icon: embed(svg, encoding=base64) |
+|---------|---------------------------------------|
+| 1       | PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjYiLz48L3N2Zz4= |
+
+```embed(mermaid)
+graph TD
+  A[Specified] --> B[Shipped]
+```
+
+```embed(mermaid, encoding=base64, compression=gzip)
+H4sIAAAAAAAC/0svSizIUAhx4VJQcIwOLkhNzkzLTE2JVdDVtVNwig7OyCwoAHIBCuE34yYAAAA=
+```

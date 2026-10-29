@@ -1,0 +1,71 @@
+%% A bundle TEMPLATE unit: an ordered COMPOSITION of modules, with the
+%% content each slot starts with. Each `Content.<slot>` section holds its text
+%% in an embed fence — the one carrier that keeps a multi-line value intact.
+<!-- Compositions bind module slots to named inputs (`content.title`,
+     `brand.logo_src`); the engine resolves them when it renders. -->
+
+> format: mdty
+> version: 1.1
+> title: announcement 1.0.1
+> description: A template unit — an announcement email, composed from four modules.
+
+# Unit
+
+| id: str [^[a-z][a-z0-9-]*$] | kind: str enum(base\|module\|template\|policy) | version: str [^[0-9]+\.[0-9]+\.[0-9]+$] | summary: str? |
+|---|---|---|---|
+| announcement | template | 1.0.1 | An announcement with this theme's sample content |
+
+# Template
+
+| id: str | name: str | format: str enum(square\|wide\|story\|a4\|page\|email) | target: str enum(browser\|email\|any) | base_range: str? |
+|---|---|---|---|---|
+| announcement | Announcement | email | email | >=1,<2 |
+
+# Slots
+
+The inputs of the whole template: what an author fills in.
+
+| name: str | type: str enum(text\|markdown\|link) | required: bool = false | max_chars: int? |
+|---|---|---|---|
+| title | text | false | 120 |
+| body | markdown | true | |
+| cta_label | text | false | 40 |
+| cta_url | link | false | 2000 |
+
+# Composition
+
+The modules, in order, each pinned to a compatible range and bound to the inputs above (`bind` is a JSON object: module slot to input).
+
+| order: int | module: str | version_range: str? | bind: json? |
+|---|---|---|---|
+| 1 | header | >=1,<2 | {"mark": "brand.mark_text", "logo_src": "brand.logo_src"} |
+| 2 | hero | >=1,<2 | {"title": "content.title"} |
+| 3 | text-block | >=1,<2 | {"body": "content.body"} |
+| 4 | button | >=1,<2 | {"label": "content.cta_label", "href": "content.cta_url"} |
+
+# Content.title
+
+```embed(txt)
+A short announcement
+```
+
+# Content.body
+
+```embed(md)
+Replace this text with your own. A **multi-line** body, a list, and a [link](https://example.org/):
+
+- keeps its line breaks,
+- and its Markdown.
+```
+
+# Content.cta_label
+
+```embed(txt)
+Read more
+```
+
+# Content.cta_url
+
+```embed(txt)
+https://example.org/announcements
+```

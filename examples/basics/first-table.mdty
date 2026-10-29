@@ -1,0 +1,47 @@
+%% The smallest complete document — start here.
+<!-- Everything in this file is protocol: metadata blockquote, one heading,
+     one typed header row, one separator, rows. Everything else (comments,
+     prose) is ignored by parsers and kept for readers. -->
+
+> format: mdty
+> version: 1.0
+> description: Four releases, their dates and whether they were signed.
+> source: release engineering (synthetic sample)
+> schema: https://example.com/schemas/releases.mdty
+> generated: hand-written for the examples catalog
+> required: true
+> count: 4
+
+# Releases
+
+| version: str [\d+\.\d+\.\d+] | released: date | downloads: int | signed: bool @ui.check | notes: str? |
+|------------------------------|----------------|----------------|------------------------|-------------|
+| 1.0.0 | 2024-03-04 | 18240 | true | first stable release |
+| 1.1.0 | 2024-06-18 | 24710 | true | |
+| 1.2.0 | 2024-09-02 | 31108 | false | unsigned build, re-released |
+| 2.0.0 | 2025-01-15 | 52044 | true | breaking change in the API |
+
+- `str [regex]` constrains the value; `date` and `int` are parsed, not text.
+- `bool @ui.check` renders as a check glyph — see `--to html`.
+- `str?` is optional: the empty cell above is **MISSING** (no information),
+  which is different from `null` (explicitly nothing) and from `UNKNOWN`.
+
+# Metadata keys
+
+%% `format` + `version` must come first (§5.1); the rest is configurable meta.
+%% Nothing here is required — a bare table with no blockquote is a legal
+%% snippet.
+
+| key: str | type: str | here: str "In this file" |
+|----------|-----------|-----------------------|
+| format | `mdty` \| `mdtyped` \| `tmd` | mdty |
+| version | `1.0` \| `1.0.0` | 1.0 |
+| description | str | what the table is |
+| source | str | where the data came from |
+| schema | url | the contract the columns conform to |
+| generated | str | how the file was produced |
+| required | bool | the dataset must be present |
+| count | int | expected rows — a mismatch is a warning |
+| template | name | the template to extend |
+| theme / scheme | id / `auto`\|`light`\|`dark` | the palette and its side |
+| layout | id | the page layout |

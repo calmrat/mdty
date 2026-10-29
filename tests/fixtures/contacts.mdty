@@ -1,0 +1,13 @@
+> format: mdty
+> version: 1.0
+> description: Contacts exported for the Q3 campaign
+> source: capsulecrm export 2026-09-01
+> count: 2
+> required: true
+
+# Contacts
+
+| id: int | name: str | email: str? | active: bool | tags: str[] |
+|---------|-----------|-------------|--------------|-------------|
+| 1       | Alice     | a@b.com     | true         | vip,team    |
+| 2       | Bob       | null        | false        | []          |

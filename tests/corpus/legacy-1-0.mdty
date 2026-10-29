@@ -1,0 +1,16 @@
+> format: mdty
+> version: 1.0
+
+# Legacy
+
+Some prose.
+
+- described even after prose, under the 1.0 rule
+
+| a: int |
+|---|
+| 1 |
+
+```nosuchblock
+k: v
+```

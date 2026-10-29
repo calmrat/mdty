@@ -1,0 +1,27 @@
+> format: mdty
+> version: 1.0
+> title: SIMD & crypto acceleration timeline — x86 and Arm
+> description: Selected milestones, 2010–2024. Specifications may describe optional features and precede hardware by years.
+> source: https://zooko.github.io/cpu-crypto-support-history/htmlversion.html
+> count: 5
+> @ui.table(group=year, rollup=union)
+> @ui.badge
+> @ui.details(summary=title, body=detail)
+
+# Milestones
+
+- One row per change: which feature(s) that change added or substantially improved.
+- Blank is not "unsupported": the change added nothing new for that column.
+
+| year: int [2011..2015] | arch: enum(x86\|arm) @css.color(value=x86, color=#d9480f) @css.color(value=arm, color=#1c5fbf) @ui.marker(value=x86, shape=circle) @ui.marker(value=arm, shape=square) @ui.label(value=arm, label=Arm) @ui.legend | title: str "Change" | detail: str "Detail" | simd: bool "SIMD" @ui.check | sha256: bool "SHA-256" @ui.check |
+|------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------|------------------|--------------------------|-------------------------------|
+| 2011                   | arm                                                                                                                                                                                               | Arm — Armv8-A specified | Optional crypto extension: SHA-1, SHA-256, AES, polynomial multiply, all on 128-bit NEON registers. No hardware yet. | false | true |
+| 2013                   | x86                                                                                                                                                                                               | Intel Haswell | AVX2: integer SIMD widened 128 → 256 bits. Also `BMI2` (RORX), handy for scalar ARX code. | true | false |
+| 2013                   | x86                                                                                                                                                                                               | Intel — SHA Extensions specified | SHA-1 and SHA-256: `SHA256RNDS2`, `SHA256MSG1`, `SHA256MSG2` on 128-bit XMM registers. No hardware yet. | false | true |
+| 2013                   | arm                                                                                                                                                                                               | Apple A7 | First widely shipped Armv8-A CPU with the crypto extension (SHA-256, SHA-1, AES). | false | true |
+| 2015                   | x86                                                                                                                                                                                               | Intel Skylake (client) | AVX-512 stays server-only for now; SHA Extensions are still absent from Core parts — the gap the 2017 server generations repeat. | true | false |
+
+```timeline
+x: year
+marker: arch
+```

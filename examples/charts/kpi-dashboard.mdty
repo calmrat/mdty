@@ -1,0 +1,83 @@
+%% A dashboard: structured tables → cards, bars, lines and a donut, in a grid.
+<!-- mdty convert examples/charts/kpi-dashboard.mdty --to html --out dashboard.html
+     The same data also converts to xlsx: --to xlsx --out dashboard.xlsx -->
+
+> format: mdty
+> version: 1.0
+> title: Platform KPIs, 2025
+> description: Revenue, adoption and reliability for one team.
+> count: 4
+> layout: grid
+
+# Highlights
+
+| metric: str | value: str | delta: str | icon: str @ui.glyph |
+|-------------|------------|------------|----------------------|
+| ARR | €14.1M | +32% | chart |
+| Customers | 412 | +58 | users |
+| Uptime | 99.98% | +0.04 | shield |
+| Open incidents | 3 | -5 | warning |
+
+```cards
+title: metric
+body: value
+icon: icon
+columns: 4
+```
+
+# Revenue by region
+
+| quarter: str | emea: float | amer: float | apac: float |
+|--------------|-------------|-------------|-------------|
+| Q1 2025 | 2.4 | 3.1 | 1.2 |
+| Q2 2025 | 2.9 | 3.4 | 1.6 |
+| Q3 2025 | 3.6 | 3.2 | 2.1 |
+| Q4 2025 | 4.4 | 4.0 | 2.9 |
+
+```chart-bar
+x: quarter
+y: emea, amer, apac
+title: Revenue by region (€M) — bars compare
+```
+
+```chart-line
+x: quarter
+y: emea, amer, apac
+title: The same numbers as a trend — lines compare shape
+```
+
+# Mix
+
+| region: str | revenue: float |
+|-------------|----------------|
+| EMEA | 13.3 |
+| AMER | 13.7 |
+| APAC | 7.8 |
+
+```chart-donut
+x: region
+y: revenue
+title: Share of revenue
+```
+
+# Reliability
+
+| month: str | uptime: float | incidents: float |
+|------------|---------------|------------------|
+| Jul | 99.97 | 2 |
+| Aug | 99.99 | 1 |
+| Sep | 99.95 | 4 |
+| Oct | 99.98 | 2 |
+| Nov | 99.99 | 1 |
+| Dec | 99.99 | 0 |
+
+```chart-line
+x: month
+y: uptime
+title: Uptime (%)
+```
+
+%% Charts are blocks, so a new chart type is a new block type: the
+%% `mdty.charts` pack declares chart-bar / chart-line / chart-donut, and a
+%% plugin adds its own (funnel, heatmap, …) with its own renderer, reusing
+%% the same scales, axes and legend primitives.

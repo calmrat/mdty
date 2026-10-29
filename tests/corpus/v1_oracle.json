@@ -1,0 +1,22 @@
+{
+  "examples/basics/first-table.mdty": "52f62b99f44909ab97c6efa19d0c800bbdfca9fee41e8655deaa328a77dee9b6",
+  "examples/basics/inventory.mdty": "2962709854dbc09af5675384a4661d1a2998d5b73407e930f619aa62c4380354",
+  "examples/basics/relationships.mdty": "2f3ceacaa949ab746fdcb9374da509a2e6d2192c70ea7c1bf6f22c0b027bf78b",
+  "examples/bundles/composition.mdty": "087993f5ad4bd62c9243e23f14e4067a4e2bd04b2a307d9e516d93476d02d244",
+  "examples/bundles/theme-export.mdty": "151327920bab4ac118591db31368c650e95b6892d80966b8f5af2fa445f780c2",
+  "examples/bundles/unit-module.mdty": "72751ded45ef226db3170d09a8e2211b0aa8a054e5f934111bb5be2ff3a02062",
+  "examples/charts/kpi-dashboard.mdty": "61ab53f6dcabb1e8f2d6e06732c0f83c1178f072a8331b6707c520606bacf3d5",
+  "examples/decks/quarterly-review.mdty": "685d496582f18f4c8b1d0c3d83168373e4acc354181fc8c26d139d104f0fa3ea",
+  "examples/presentation/high-contrast.mdty": "ccf58551ac0e10613dfcf1b8c608eec5c6d6dfa9620a8fa6acce42ca5b681334",
+  "examples/presentation/team-cards.mdty": "d265717c20822ba80ee7cb697f8dfa70d2ca4eae3224ccf14940617d9979f8b4",
+  "examples/presentation/theme-gallery.mdty": "facea9638d31d2b89252fe761ee43ce55638772f376a70803250bcdc901f87a4",
+  "examples/structured/embeds.mdty": "58d3a1632c6b9308b3650b14473b243d3e4c580a425bbfd52660059ba7eefc99",
+  "examples/structured/nested.mdty": "c6c5e70027dd5e9fd86820fc758c3d88a41a2ad1b73b2e1513499f0454afeb1e",
+  "examples/structured/web/simd-crypto-timeline.mdty": "158829fc13c5c2a14d7cb12d0689b23ddbb7ba3e436318b69347b92c6609e304",
+  "tests/fixtures/contacts.mdty": "ddc171d68eb6ca1751a1cd7234d2ab54d84b31f5295f5aac736afb24035e0871",
+  "tests/fixtures/embeds.mdty": "5dd2a2e479e2eb6cd7fa0f9cc9347afc8e1bfa34759931f1b1d7938a8b31fa32",
+  "tests/fixtures/nested.mdty": "950d7138c058f5f8127e1530142ef16170b2346086667337037b9e653069c81c",
+  "tests/fixtures/relationships.mdty": "0f99f119d2c7372ecc410e032ad642e4ae5d0ec25ca66a153a1484273895c0a1",
+  "tests/fixtures/templates.mdty": "dceccbea9024887d6827fcf5a6a45e545b85d11e12cc4391f17f8f128545805d",
+  "tests/fixtures/timeline.mdty": "d33cb33c6ffa80845380abab6a2e9954f26b55f217dc63852a745342201f73b7"
+}

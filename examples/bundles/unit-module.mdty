@@ -1,0 +1,49 @@
+%% A bundle UNIT: one typed dataset per concern — what the unit is, the slots it
+%% fills, the design tokens it needs, and the part files (markup, style) it
+%% points at by content hash. Markup, CSS and scripts never live inside the
+%% document; only their names, roles and hashes do.
+<!-- This is the shape the platform's design bundles use for a *module* (a
+     reusable block of an email or page). Render it: mdty convert
+     examples/bundles/unit-module.mdty --to html -->
+
+> format: mdty
+> version: 1.1
+> title: header 1.0.1
+> description: A bundle module — the logo row at the top of a message.
+
+# Unit
+
+A unit says what it is: an id, a kind (base layer, module, template or policy) and a semantic version.
+
+| id: str [^[a-z][a-z0-9-]*$] | kind: str enum(base\|module\|template\|policy) | version: str [^[0-9]+\.[0-9]+\.[0-9]+$] | summary: str? |
+|---|---|---|---|
+| header | module | 1.0.1 | The logo image, or the wordmark text, as the row at the top of the message |
+
+# Slots
+
+The values a composition can bind into this module. A slot has a type, an optional length cap and a format.
+
+| name: str | type: str enum(text\|markdown\|html\|link\|image\|logo\|color) | required: bool = false | max_chars: int? | format: str |
+|---|---|---|---|---|
+| mark | logo | false | 80 | plain |
+| logo_src | image | false | 2100 | plain |
+| logo_alt | text | false | 200 | plain |
+
+# Requires
+
+The design tokens the module reads. A theme that lacks one cannot apply this module.
+
+| token_path: str |
+|---|
+| tokens.color.roles.bg |
+| tokens.color.roles.text |
+| tokens.typography.families |
+
+# Parts
+
+The files that carry the markup and the style, addressed by sha256 so a unit is only ever the bytes it was sealed with.
+
+| name: str | role: str enum(markup\|style\|script\|asset) | target: str enum(browser\|email\|any) | path: str | sha256: str [^[0-9a-f]{64}$] |
+|---|---|---|---|---|
+| markup | markup | email | parts/header.email.html | 18f8d4be18de3320a17cecb791f14047907dc8ecd8cb88bf4fa71e8b51284439 |
+| style | style | email | parts/header.email.css | 0dd76a15995cfa7308bf3f9c7c6d9d425bbb39bd08fc23d7db4e4db3c10ac664 |

@@ -1,0 +1,227 @@
+%% The catalog hub: every example in this tree, linked, beside every
+%% presentational feature — tokens, glyphs, layouts, cards and panes.
+<!-- Start here, then follow the cards into any example.
+     Render it *in place*, so the catalog links stay relative to the sources:
+       mdty convert examples/presentation/theme-gallery.mdty --to html \
+         --out examples/presentation/theme-gallery.html
+     Switch palettes:  … --theme contrast     Force a scheme:  … --scheme dark
+     The plain-text index is examples/README.md. -->
+
+> format: mdty
+> version: 1.0
+> title: Example gallery
+> description: The hub — every example, linked, next to every presentational feature.
+> count: 15
+> layout: wide
+> theme: default
+> scheme: auto
+
+# Examples
+
+%% `href` turns each card into a link; the paths are relative to this file,
+%% so the catalog works from the repository *and* from a page rendered in
+%% place.  Every example also renders `--to mdty|md|reveal|json|csv` and —
+%% through the docsparse bridge — `--to pdf|docx|xlsx`.
+
+| example: str | shows: str | source: str |
+|--------------|------------|------------|
+| First table | the smallest complete document: metadata, typed header, sentinels | ../basics/first-table.mdty |
+| Type inventory | every scalar, every modifier, every sentinel — and the cell shapes | ../basics/inventory.mdty |
+| Relationships | templates (`extends`, `merge`), bare-name inheritance, a foreign key, a timeline | ../basics/relationships.mdty |
+| Team cards | glyph columns, `cards`, `panes` and a `slides` block — page *and* deck from one file | team-cards.mdty |
+| Entity avatars | `@ui.avatar`: row image → Gravatar → favicon → DiceBear → offline initials, per entity kind | avatars.mdty |
+| High contrast | the `contrast` palette, a forced dark scheme, colour-coded states | high-contrast.mdty |
+| KPI dashboard | KPI cards in a grid, the same numbers as bar, line and donut charts | ../charts/kpi-dashboard.mdty |
+| Quarterly review | a reveal.js deck: speaker notes, fragments, a themed chart | ../decks/quarterly-review.mdty |
+| Embedded content | SVG, Mermaid, hex/base64 payloads, gzip/zlib/zstd — bytes inside the document | ../structured/embeds.mdty |
+| Nested data | inline objects, dot-path columns and objects in arrays, rendered per target | ../structured/nested.mdty |
+| SIMD timeline | the flagship: 18 typed rows → grouped table, badges, legend and an SVG timeline | ../structured/web/simd-crypto-timeline.mdty |
+| Bundle module | a design-bundle unit: typed datasets for the unit, its slots, required tokens and part files by hash | ../bundles/unit-module.mdty |
+| Bundle composition | an ordered composition of modules with JSON slot binds, and per-slot content in embed fences | ../bundles/composition.mdty |
+| Theme export | a design theme as typed data: colour roles in both schemes, palette, typography, metrics, brand | ../bundles/theme-export.mdty |
+| Catalog index | what each example teaches, and what every target does with it | ../README.md |
+
+```cards
+title: example
+body: shows
+href: source
+columns: 3
+heading: The catalog
+```
+
+# Colour tokens
+
+%% Every token is a CSS custom property (--mdty-bg …). A theme defines them
+%% all, so this table restyles with `--theme contrast` and with dark mode.
+%% `@css.color` (no `value=`) says *each cell names its own token*: every row
+%% gets a swatch in the colour it names — the palette, shown by itself.
+
+| token: str @css.color | shows: str "Where it shows" |
+|-----------------------|-----------------------------|
+| bg | page background |
+| panel | raised surface: cards, panes, table headers |
+| text | primary text |
+| muted | captions, secondary text, quiet rows |
+| border | hairlines and separators |
+| accent | brand colour: links, markers, active states |
+| accent-text | text sitting on an accent fill |
+| positive | success / present |
+| warning | caution |
+| danger | error / absent |
+| info | neutral emphasis |
+| code | code and embedded payload backgrounds |
+
+# Icons
+
+%% The complete icon set this build ships (39), straight from the provider —
+%% `mdty icons list` prints the same rows.  A column annotated `@ui.glyph`
+%% renders whatever the cell names.
+
+| g1: str @ui.glyph | t1: str | g2: str @ui.glyph | t2: str | g3: str @ui.glyph | t3: str |
+|---|---|---|---|---|---|
+| arrow-down | Downward | arrow-left | Previous | arrow-right | Next |
+| arrow-up-right | Outward | bolt-circle | Quick action | bookmark | Bookmark |
+| bulb | Idea | calendar | Calendar | chart | Chart |
+| check | Check | circle-check | Confirmed | circle-x | Rejected |
+| clock | Clock | code | Code | dot | Dot |
+| download | Download | external-link | External link | eye | View |
+| file | Document | fire | Fire | flag | Flag |
+| folder | Folder | globe | Globe | heart | Heart |
+| info | Info | lock | Locked | mail | Mail |
+| minus | Remove | play | Play | plus | Add |
+| search | Search | shield | Shield | star | Star |
+| tag | Tag | user | Person | users | People |
+| warning | Warning | x | Cross | zap | Lightning |
+
+# Emoji
+
+%% The declared shortcodes (116) — the same wall `mdty emojis list` prints.
+%% `@ui.emoji` reads a shortcode, and `@ui.glyph` reads either provider.
+
+| e1: str @ui.emoji | n1: str | e2: str @ui.emoji | n2: str | e3: str @ui.emoji | n3: str | e4: str @ui.emoji | n4: str |
+|---|---|---|---|---|---|---|---|
+| :angry: | Angry | :apple: | Apple | :arrow-down: | Down arrow | :arrow-left: | Left arrow |
+| :arrow-right: | Right arrow | :arrow-up: | Up arrow | :banana: | Banana | :bee: | Bee |
+| :beer: | Beer | :bell: | Bell | :bird: | Bird | :book: | Book |
+| :bookmark: | Bookmark | :boom: | Explosion | :brain: | Brain | :bug: | Bug |
+| :bulb: | Idea | :butterfly: | Butterfly | :cake: | Cake | :calendar: | Calendar |
+| :carrot: | Carrot | :cat: | Cat | :chart-down: | Trending down | :chart-up: | Trending up |
+| :check: | Check | :check: | Check | :clap: | Applause | :clock: | Clock |
+| :cloud: | Cloud | :coffee: | Coffee | :crown: | Crown | :cry: | Crying |
+| :desktop: | Desktop | :dog: | Dog | :earth: | Earth | :exclamation: | Exclamation |
+| :eyes: | Eyes | :facepalm: | Facepalm | :fire: | Fire | :fish: | Fish |
+| :flag: | Flag | :floppy: | Disk | :gear: | Settings | :gem: | Gem |
+| :grinning: | Grinning | :hammer: | Build | :hand: | Raised hand | :heart: | Heart |
+| :hourglass: | Hourglass | :info: | Info | :joy: | Tears of joy | :key: | Key |
+| :laughing: | Laughing | :laughing: | Laughing | :leaf: | Leaf | :link: | Link |
+| :lock: | Locked | :mail: | Mail | :medal: | Medal | :memo: | Memo |
+| :minus: | Minus | :money: | Money | :moon: | Moon | :mountain: | Mountain |
+| :muscle: | Strong | :neutral: | Neutral | :ok-hand: | OK | :ok-hand: | OK |
+| :open-mouth: | Surprised | :package: | Package | :paperclip: | Paperclip | :partying: | Partying |
+| :phone: | Phone | :pizza: | Pizza | :plus: | Plus | :pray: | Thanks |
+| :pray: | Thanks | :pushpin: | Pin | :question: | Question | :rain: | Rain |
+| :recycle: | Recycle | :rocket: | Rocket | :seedling: | Seedling | :shield: | Shield |
+| :shrug: | Shrug | :smile: | Smile | :smiling-hearts: | Adoring | :smiling-hearts: | Adoring |
+| :snow: | Snow | :sparkles: | Sparkles | :star: | Star | :sun: | Sun |
+| :sunglasses: | Cool | :tada: | Celebration | :tada: | Celebration | :target: | Target |
+| :thinking: | Thinking | :thumbsdown: | Thumbs down | :thumbsdown: | Thumbs down | :thumbsup: | Thumbs up |
+| :thumbsup: | Thumbs up | :tree: | Tree | :trophy: | Trophy | :unamused: | Unamused |
+| :unlock: | Unlocked | :warning: | Warning | :warning: | Warning | :wave: | Wave |
+| :wave-water: | Water wave | :wave-water: | Water wave | :white-flag: | White flag | :white-flag: | White flag |
+| :wink: | Wink | :wrench: | Tool | :x: | Cross | :zap: | Lightning |
+
+# Layouts
+
+%% `@ui.layout(mode=…)` arranges one section's children;
+%% `> layout:` at the top of the file sets the page. Built-ins: narrow
+%% (default), wide, full, grid, flex — and plugins can declare more.
+
+| mode: str | effect: str "What it does" |
+|-----------|---------------------------|
+| narrow | one readable column (default) |
+| wide | tables and dashboards |
+| full | full-bleed walls and embeds |
+| grid | children in a grid, `columns=` wide |
+| flex | children side by side, wrapping |
+
+%% The five sections below carry the same three rows and differ only in
+%% `@ui.layout(mode=…)` — the page itself is `wide` (`> layout:` above); the
+%% page width is what `narrow`/`wide`/`full` set, while `grid` and `flex`
+%% arrange a section's children.
+
+# Layout: narrow
+
+> @ui.layout(mode=narrow)
+
+| stage: str | what: str "What it does" |
+|------------|--------------|
+| parse | one pass, left to right |
+| validate | constraints against the source |
+| render | one document, many targets |
+
+# Layout: wide
+
+> @ui.layout(mode=wide)
+
+| stage: str | what: str "What it does" |
+|------------|--------------|
+| parse | one pass, left to right |
+| validate | constraints against the source |
+| render | one document, many targets |
+
+# Layout: full
+
+> @ui.layout(mode=full)
+
+| stage: str | what: str "What it does" |
+|------------|--------------|
+| parse | one pass, left to right |
+| validate | constraints against the source |
+| render | one document, many targets |
+
+# Layout: grid
+
+> @ui.layout(mode=grid, columns=3)
+
+| stage: str | what: str "What it does" |
+|------------|--------------|
+| parse | one pass, left to right |
+| validate | constraints against the source |
+| render | one document, many targets |
+
+# Layout: flex
+
+> @ui.layout(mode=flex)
+
+| stage: str | what: str "What it does" |
+|------------|--------------|
+| parse | one pass, left to right |
+| validate | constraints against the source |
+| render | one document, many targets |
+
+# Cards and panes
+
+%% `@ui.layout(mode=grid, columns=2)` arranges this section's children —\n%% the table, the card grid and the panes — two to a row.
+
+> @ui.layout(mode=grid, columns=2)
+
+| service: str | role: str | icon: str @ui.glyph | notes: str |
+|--------------|-----------|----------------------|------------|
+| edge | TLS termination | shield | edge cache in front of everything |
+| queue | Job dispatch | zap | at-least-once delivery |
+| lake | Raw storage | folder | written once, read rarely |
+
+```cards
+title: service
+body: role
+icon: icon
+columns: 3
+heading: Services
+```
+
+```panes
+title: service
+body: notes
+icon: icon
+heading: Runbook notes
+```

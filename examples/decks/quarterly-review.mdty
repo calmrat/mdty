@@ -1,0 +1,44 @@
+%% A deck: one slide per row, speaker notes and step-by-step reveals.
+<!-- mdty convert examples/decks/quarterly-review.mdty --to reveal --out review.reveal.html
+     The same file is also a readable page: --to html -->
+
+> format: mdty
+> version: 1.0
+> title: Platform review, Q4 2025
+> theme: contrast
+> scheme: dark
+
+# Slides
+
+| title: str | body: str | notes: str | fragment: bool |
+|------------|-----------|------------|----------------|
+| Platform review | Q4 2025 · reliability, cost, roadmap | Two minutes, no slides about slides. | false |
+| Reliability first | Uptime 99.98%, incidents down 60%. | Mention the certificate rotation incident. | false |
+| Cost | Compute spend per customer fell 18% while traffic grew 40%. | Answer the "why not more" question early. | false |
+| Roadmap | 1. Multi-region read replicas · 2. Cold storage tier · 3. Per-tenant quotas | Take the roadmap items one at a time. | true |
+
+```slides
+title: title
+body: body
+notes: notes
+fragment: fragment
+```
+
+# Numbers
+
+| metric: str | value: float |
+|-------------|--------------|
+| Uptime | 99.98 |
+| p95 latency | 41 |
+| Cost / customer | 3.7 |
+| Incidents | 3 |
+
+```chart-bar
+x: metric
+y: value
+title: Headline numbers
+```
+
+%% `> theme: contrast` and `--scheme dark` also drive the deck: the active
+%% theme's colour tokens become reveal.js custom properties (--r-*), so a
+%% deck and a page always agree on colour.

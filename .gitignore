@@ -1,0 +1,146 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+.env
+
+# Pages rendered from the examples (mdty convert … --out examples/…)
+examples/**/*.html
+
+# The generated demo export (scripts/rebuild.py)
+examples/_demo/
+
+# >>> bdutils defensive ignores (managed: scripts/libs/sync_gitignores.py - edit it there) >>>
+# Screenshots, browser-verification captures, recordings
+**/screenshots/
+**/shots/
+.bdutils-shots/
+Screenshot 20*
+Screen Shot 20*
+Screen Recording 20*
+CleanShot *
+.tmp-*
+*-snap.txt
+**/evidence/**/*.png
+**/evidence/**/*.jpg
+**/evidence/**/*.jpeg
+**/evidence/**/*.gif
+**/evidence/**/*.webp
+**/evidence/**/*.heic
+**/evidence/**/*.mp4
+**/evidence/**/*.mov
+**/evidence/**/*.webm
+**/evidence/**/*.mkv
+**/evidence/**/*.avi
+/*.png
+/*.jpg
+/*.jpeg
+/*.gif
+/*.webp
+/*.heic
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+playwright-report/
+blob-report/
+test-results/
+.playwright/
+.playwright-mcp/
+*.har
+
+# Local data stores and dumps
+*.duckdb
+*.duckdb.*
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.dump
+*.sql.gz
+
+# Secrets and key material (a template stays: *.example)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+id_rsa*
+id_ed25519*
+credentials.json
+client_secret*.json
+service-account*.json
+.netrc
+.vault-token
+*.tfstate*
+
+# Office/PDF outputs and archives (fixtures under tests/, fixtures/, golden/ stay allowed)
+*.xlsx
+*.xls
+*.docx
+*.pptx
+*.pdf
+!**/tests/**/*.xlsx
+!**/tests/**/*.xls
+!**/tests/**/*.docx
+!**/tests/**/*.pptx
+!**/tests/**/*.pdf
+!**/fixtures/**/*.xlsx
+!**/fixtures/**/*.xls
+!**/fixtures/**/*.docx
+!**/fixtures/**/*.pptx
+!**/fixtures/**/*.pdf
+!**/golden/**/*.xlsx
+!**/golden/**/*.xls
+!**/golden/**/*.docx
+!**/golden/**/*.pptx
+!**/golden/**/*.pdf
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# OS, editor, agent and tool caches
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+.cursor/
+.claude/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+node_modules/
+.next/
+.turbo/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+# <<< bdutils defensive ignores <<<

@@ -1,0 +1,108 @@
+[project]
+name = "bdutils-mdtyparse"
+version = "0.1.0-53"
+description = "Typed Markdown (TMD) v1.0 parser — .mdty / .mdtyped structured data"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "bdutils-corezero",
+    "bdutils-identityzero",
+    "bdutils-checkszero",
+    "typer>=0.27.1",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "email-validator>=2.0",
+    "loguru>=0.7",
+    "rich>=13.0",
+]
+
+[project.scripts]
+mdty = "bdutils_mdtyparse.cli.app:app"
+
+# Resolve all bdutils-* deps against the monorepo workspace
+# members so a standalone `uv sync` inside this subproject gets them too.
+[tool.uv.sources]
+bdutils-corezero = { workspace = true }
+bdutils-identityzero = { workspace = true }
+bdutils-checkszero = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.16.4",
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "ty>=0.0.74",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+# Third-party only: a packaged SWIG extension declares its builtin types
+# without __module__; nothing on our side to fix.
+filterwarnings = [
+    "ignore:builtin type Swig.*has no __module__ attribute:DeprecationWarning",
+]
+
+# Tiered (corezero testing/tiers.py): the default lane is unit only. `integration`
+# (the in-process CLI app, real docsparse import) and `slow` tests run with
+# `pytest -m integration` / `-m slow`, or everything with `pytest -m ''`.
+addopts = "-p bdutils_corezero.testing.tiers -m 'not integration and not slow'"
+bdutils_integration_fixtures = ["mdty_cli"]
+bdutils_integration_paths = ["tests/test_cli.py"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 110
+# Checking is scoped to src/ only — tests are excluded from both ruff (here)
+# and ty ([tool.ty.src] below).
+extend-exclude = ["tests"]
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade — keep syntax current for the pinned target-version
+    "B",   # flake8-bugbear — common real-bug patterns
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+]
+ignore = [
+    "E501", # line length is a formatter concern (ruff format), not a lint failure
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["bdutils_mdtyparse"]
+
+[tool.ruff.lint.flake8-bugbear]
+# typer.Option()/typer.Argument() as an argument default is Typer's own required
+# idiom (how it introspects CLI params) — not the mutable-default footgun B008
+# exists to catch.
+extend-immutable-calls = ["typer.Option", "typer.Argument"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ty.src]
+# Type-checking is scoped to src/ only — tests are not part of the checked
+# surface (loose fixtures).
+include = ["src"]
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.rules]
+# ty defaults to "warn" for these; promote to hard errors so they fail a plain
+# `ty check` the same way ruff's own error-level checks do, rather than
+# needing to scan warning output to notice a regression.
+possibly-missing-attribute = "error"
+possibly-unresolved-reference = "error"
+unused-ignore-comment = "error"

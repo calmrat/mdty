@@ -1,0 +1,38 @@
+%% The same document under another palette, in one line of metadata:
+%% `theme: contrast` + `scheme: dark`.  Compare it with the gallery
+%% (defaults) — nothing else in the file changes.
+<!-- Render it:  mdty convert examples/presentation/high-contrast.mdty --to html
+     Override:   … --theme default --scheme light
+     The catalog: examples/presentation/theme-gallery.mdty -->
+
+> format: mdty
+> version: 1.0
+> title: High-contrast theme
+> description: One palette switch and a forced scheme — the states still read at a glance.
+> count: 3
+> theme: contrast
+> scheme: dark
+
+# Deployment states
+
+%% `@css.color(value=…, token=…)` binds a *value* to a theme token, so the
+%% colours follow the palette instead of being hardcoded in the cell.  The
+%% timeline markers below use the same tokens.
+
+| service: str | icon: str @ui.glyph | state: enum(ok\|degraded\|down) @css.color(value=ok, token=positive) @css.color(value=degraded, token=warning) @css.color(value=down, token=danger) | since: date | healthy: bool @ui.check |
+|--------------|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------------------|
+| edge | shield | ok | 2025-02-03 | true |
+| queue | zap | degraded | 2025-03-11 | false |
+| lake | folder | down | 2025-03-18 | false |
+
+```timeline
+x: since
+marker: state
+```
+
+- `theme:` and `scheme:` are document metadata, so they round-trip: `--to mdty`
+  writes both lines back.
+- `--theme` / `--scheme` override the file from the command line; a value no
+  provider declares is a **warning** (the renderer falls back), not an error.
+- The contrast palette defines the same twelve colour tokens — a theme is a
+  palette, not a stylesheet.

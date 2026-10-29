@@ -1,0 +1,62 @@
+%% A THEME document: a design theme as typed data — colour roles in both
+%% schemes, the palette it was extracted from, typography, metrics and the
+%% brand. This is the shape the platform exports a theme in; the same file
+%% can be read back, diffed and validated like any other mdty document.
+<!-- Roles map onto the twelve mdty colour tokens (bg, panel, text, muted,
+     border, accent, accent-text, positive, warning, danger, info, code). -->
+
+> format: mdty
+> version: 1.1
+> title: Example theme (v1.0.0)
+> description: A design theme exported as an mdty document.
+
+# Theme
+
+| id: str | name: str | version: str | schema_version: int | summary: str? | license: str? |
+|---|---|---|---|---|---|
+| example | Example | 1.0.0 | 1 | A small teal-on-white theme used by the examples | first-party |
+
+# Colour roles
+
+One row per role; `light` and `dark` are the two schemes (`oklch()` here — any CSS colour is text to mdty).
+
+| role: str | light: str? | dark: str? |
+|---|---|---|
+| bg | oklch(1 0 0) | oklch(0.18 0 0) |
+| panel | oklch(0.97 0 0) | oklch(0.24 0 0) |
+| text | oklch(0.2 0 0) | oklch(0.97 0 0) |
+| muted | oklch(0.55 0 0) | oklch(0.7 0 0) |
+| border | oklch(0.9 0 0) | oklch(0.32 0 0) |
+| accent | oklch(0.62 0.12 190) | oklch(0.72 0.12 190) |
+| accent-text | oklch(1 0 0) | oklch(0.15 0 0) |
+
+# Palette
+
+The colours the theme was derived from, with the share of the source each covered.
+
+| hex: str [^#[0-9a-f]{6}$] | share: float [0..1] | role: str? |
+|---|---|---|
+| #ffffff | 0.7 | bg |
+| #1a9ea0 | 0.1 | accent |
+| #333333 | 0.2 | text |
+
+# Typography
+
+| role: str | family: str | fallbacks: str? | weights: str? | source: str | license: str |
+|---|---|---|---|---|---|
+| heading | Example Sans | system-ui, Helvetica, Arial, sans-serif | 600, 700 | self | ofl |
+| body | Example Sans | system-ui, Helvetica, Arial, sans-serif | 400, 500 | self | ofl |
+
+# Metrics
+
+| token: str | value: str |
+|---|---|
+| line-height-body | 1.6 |
+| space-base | 8px |
+| radius-base | 6px |
+
+# Brand
+
+| name: str | wordmark: str? | logo_ref: str? |
+|---|---|---|
+| Example | Example Co. | |

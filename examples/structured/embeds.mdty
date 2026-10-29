@@ -1,0 +1,70 @@
+%% Embedded content: another syntax inside this one (§10.5).
+<!-- mdty convert examples/structured/embeds.mdty --to html -->
+
+> format: mdty
+> version: 1.0
+> title: Embedded content
+> description: SVG, Mermaid, byte payloads and compressed payloads in one document.
+> count: 2
+
+# Icons
+
+%% A cell can be an embed: `embed(<syntax>[, encoding=text|base64|hex][, compression=…])`.
+%% The payload travels *inside* the document — no side files, no links to rot.
+
+| id: int | icon: embed(svg, encoding=base64) | diagram: embed(mermaid) |
+|---------|------------------------------------|--------------------------|
+| 1 | PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjYiLz48L3N2Zz4= | graph TD; A[Typed] --> B[Portable] |
+| 2 | PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIi8+PC9zdmc+ | graph TD; B --> C[Editable] |
+
+# Fenced embeds
+
+```embed(mermaid)
+graph LR
+  Spec[Spec] --> Impl[Implementation]
+  Impl --> Example[Example]
+  Example --> Spec
+```
+
+```embed(mermaid, encoding=base64, compression=gzip)
+H4sIAAAAAAAC/0svSizIUAhx4VJQcIwOLkhNzkzLTE2JVdDVtVNwig7OyCwoAHIBCuE34yYAAAA=
+```
+
+- `encoding=base64` + `compression=gzip`: bytes are decoded, then decompressed.
+- A **fence** embed carries one payload block; a **cell** embed carries one per cell.
+- The `md` target hands embeds to docsparse as a fence of their own syntax
+  (so Mermaid becomes a real diagram in the PDF) or as a data-URI image.
+
+# Byte payloads
+
+%% The same idea in the other encodings: `hex` carries bytes with no padding,
+%% then `zlib` and `zstd` compress *after* the encoding is chosen.  The file
+%% stays plain UTF-8 text throughout.
+
+| id: int | mark: embed(svg, encoding=hex) | flow: embed(mermaid, encoding=base64, compression=zlib) | stream: embed(mermaid, encoding=base64, compression=zstd) |
+|---------|--------------------------------|----------------------------------------------------------|-----------------------------------------------------------|
+| 1 | 3c73766720786d6c6e733d27687474703a2f2f7777772e77332e6f72672f323030302f737667272077696474683d27313627206865696768743d273136273e3c636972636c652063783d2738272063793d27382720723d2736272f3e3c2f7376673e | eJxLL0osyFDwCeJSUAguSE2OBhGxCrq6dgqeuQU50SAiFgDSFAud | KLUv/SAkIQEAZ3JhcGggTFIKICBTcGVjW1NwZWNdIC0tPiBJbXBsW0ltcGxd |
+| 2 | 3c73766720786d6c6e733d27687474703a2f2f7777772e77332e6f72672f323030302f737667272077696474683d27313627206865696768743d273136273e3c7265637420783d27332720793d2733272077696474683d27313027206865696768743d273130272f3e3c2f7376673e | eJxLL0osyFAIceFSUHCM9kitiFXQ1bVTcIqOyslMgrCdo6OKS1JiAfn0DA4= | KLUv/SApSQEAZ3JhcGggVEQKICBBW0hleF0gLS0+IEJbWmxpYl0gLS0+IENbWnN0ZF0= |
+
+```embed(png, encoding=base64)
+iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAM0lEQVR42mNkYPhfz0AEYBxVSF+FjAxkKmQkV+H/////00chXRQyDKqAjAxkZGBgYAAAuG8L9Z9k0sEAAAAASUVORK5CYII=
+```
+
+```embed(js)
+export const stages = ["parse", "validate", "render"];
+```
+
+```embed(html)
+<dl><dt>parse</dt><dd>one pass, left to right</dd></dl>
+```
+
+```embed(bin, encoding=base64, compression=gzip)
+H4sIAAAAAAAC/0vLLy1SSKosSS3WBgAbWufbCwAAAA==
+```
+
+- An `image/*` payload becomes a `data:` URI (the `png` above is a real,
+  renderable image), a code payload becomes `<pre><code>`, `html` is emitted
+  **inline** (the document is trusted input, the same as the file itself),
+  and a `bin` payload — bytes with no renderer — degrades to a **size note**.
+- **zstd** needs a build with the zstd codec; when it is missing the payload
+  is still parsed and validation warns instead of failing the document.

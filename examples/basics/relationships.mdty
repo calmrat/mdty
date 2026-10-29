@@ -1,0 +1,75 @@
+%% Schema reuse and referential integrity: a template the datasets extend,
+%% a foreign key across datasets, and a merge strategy that has an opinion.
+<!-- Render the check glyphs: mdty convert examples/basics/relationships.mdty --to html
+     Read the schema:        mdty templates list examples/basics/relationships.mdty -->
+
+```template(event)
+date: date "Date"
+title: str "What happened"
+impact: enum(low|medium|high) = low
+@ui.label(value=low, label=Low)
+@ui.label(value=medium, label=Medium)
+@ui.label(value=high, label=High)
+```
+
+```template(incident, extends=event, merge=keep)
+# `keep`: a redeclaration in a dataset is dropped, with a warning —
+# the template stays authoritative.  Other strategies: override, merge, error.
+customer: str -> Customers.id
+```
+
+> format: mdty
+> version: 1.0
+> title: Change log
+> description: Incidents and releases against the customers they touched.
+> count: 3
+> template: incident
+
+# Timeline
+
+| date | title | impact | customer |
+|------|-------|--------|----------|
+| 2025-02-03 | Certificate rotation | high | acme |
+| 2025-02-19 | Slow query in reports | low | globex |
+| 2025-03-02 | New billing endpoint | medium | acme |
+
+```timeline
+x: date
+marker: impact
+```
+
+# Customers
+
+| id: str | name: str | plan: enum(free\|team\|enterprise) = team |
+|---------|-----------|-------------------------------------------------|
+| acme | Acme GmbH | enterprise |
+| globex | Globex Corp | team |
+
+- `customer: str -> Customers.id` is a **foreign key**: validation fails if a
+  value has no matching row in `Customers.id`.
+- Templates are declared *before* use and are document-scoped; datasets and
+  other templates extend them, and inherited columns may be written as bare
+  names (`| date |` above carries the template's type, range and annotations).
+
+```template(service, extends=event, merge=merge)
+owner: str "Owner"
+```
+
+# Services
+
+%% `merge=merge` resolves **column by column**: `owner` below declares only a
+%% default, so the template still supplies the description.  The four
+%% strategies: `override` (the dataset wins — the default), `merge` (fill in
+%% the fields the dataset leaves out), `keep` (the template wins and validation
+%% warns) and `error` (a redeclaration is an error).
+
+> template: service
+
+| date | title | impact | owner: str = ops |
+|------|-------|--------|------------------|
+| 2025-03-14 | Valkey upgrade | medium | sre |
+| 2025-04-01 | Object storage audit | low | platform |
+
+- The `owner` column is `str = ops` here and `str "Owner"` in the template;
+  after `merge` it carries both — a default from the dataset, the description
+  from the template — and `origin` still points at the template.

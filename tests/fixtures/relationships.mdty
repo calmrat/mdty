@@ -1,0 +1,15 @@
+> format: mdty
+> version: 1.0
+
+# Organizations
+
+| id: int | name: str | domain: str |
+|---------|-----------|------------|
+| 1       | Acme      | acme.com   |
+
+# Contacts
+
+| id: int | name: str | org_id: int -> Organizations.id |
+|---------|-----------|----------------------------------|
+| 1       | Alice     | 1                                |
+| 2       | Bob       | 99                               |

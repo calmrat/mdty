@@ -1,0 +1,37 @@
+%% Templates are declared before use (§10.6) and are document-scoped.
+
+```template(event)
+# Shared column definitions — no pipe escaping needed here: a template
+# body is not a table row.
+id: str "Id"
+ts: datetime "When"
+kind: enum(note|call|email)
+source: str? -> Sources.id
+@ui.table(group=kind, rollup=union)
+```
+
+```template(reading, extends=event, merge=merge)
+value: float [0..1] "Reading"
+note: str? "Note"
+@ui.badge
+```
+
+> format: mdty
+> version: 1.0
+> title: Template demo
+> count: 2
+
+# Readings
+
+> template: reading
+
+| id | ts | kind | value | note: str? |
+|----|----|------|-------|------------|
+| a1 | 2026-01-02T03:04:05Z | note | 0.5 | first |
+| a2 | 2026-01-03T03:04:05Z | call | 0.7 | null |
+
+# Sources
+
+| id: str | url: url |
+|---------|----------|
+| s1      | https://example.com/events |

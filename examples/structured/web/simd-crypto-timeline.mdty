@@ -1,0 +1,63 @@
+```template(milestone)
+# Columns shared by every milestone table (§10.6).  A template body is not a
+# table row, so `|` needs no escaping here.
+year: int [2010..2024] "Year"
+arch: enum(x86|arm) @css.color(value=x86, color=#d9480f) @css.color(value=arm, color=#1c5fbf) @ui.marker(value=x86, shape=circle) @ui.marker(value=arm, shape=square) @ui.label(value=arm, label=Arm) @ui.legend
+title: str "Change"
+detail: str "Detail"
+@ui.table(group=year, rollup=union)
+@ui.badge
+@ui.details(summary=title, body=detail)
+@ui.tooltip
+```
+
+> format: mdty
+> version: 1.0
+> title: SIMD & crypto acceleration timeline — x86 and Arm, 2010–2024
+> description: ✓ = this change added, or substantially improved, support. Blank = nothing new for that column in that change (support may already have existed). ✓ in SIMD ≈ a doubling of vector width, a doubling of vector execution width, or a new scalable-vector architecture. A year with several events shows the union of their ✓s.
+> source: https://zooko.github.io/cpu-crypto-support-history/htmlversion.html
+> count: 18
+> note: Selected milestones, 2010–2024. Specifications may describe optional features and precede hardware by years.
+> template: milestone
+
+# Milestones
+
+- One row per change: which feature(s) that change added, or substantially improved.
+- Blank is not "unsupported": the change added nothing new for that column.
+- The first four columns are bare names: the template says what they are.
+
+| year | arch | title | detail | simd: bool "SIMD" @ui.check | sha256: bool "SHA-256" @ui.check | sha3: bool "SHA-3" @ui.check | sha512: bool "SHA-512" @ui.check | aes: bool "AES" @ui.check | sm: bool "SM3/SM4" @ui.check |
+|------|------|-------|--------|--------------------------|-------------------------------|----------------------|------------------------|------------------|-------------------------------|
+| 2011 | arm | Arm — Armv8-A specified | Optional crypto extension: SHA-1, SHA-256, AES, polynomial multiply, all on 128-bit NEON registers. No hardware yet. | false | true | false | false | true | false |
+| 2013 | x86 | Intel Haswell | AVX2: integer SIMD widened 128 → 256 bits. Also `BMI2` (RORX), handy for scalar ARX code. | true | false | false | false | false | false |
+| 2013 | x86 | Intel — SHA Extensions specified | SHA-1 and SHA-256: `SHA256RNDS2`, `SHA256MSG1`, `SHA256MSG2` on 128-bit XMM registers. One hash per register set, not four lanes. No hardware yet. | false | true | false | false | false | false |
+| 2013 | arm | Apple A7 | First widely shipped Armv8-A CPU with the crypto extension (SHA-256, SHA-1, AES). | false | true | false | false | true | false |
+| 2016 | x86 | Intel Goldmont (Apollo Lake) | First hardware with SHA Extensions. An Atom-class part, not Core; mainstream Core CPUs would wait until 2019. | false | true | false | false | false | false |
+| 2016 | x86 | Intel Knights Landing (Xeon Phi) | AVX-512F: 512-bit vectors, 32 vector registers, packed 32-bit rotates, ternary logic. | true | false | false | false | false | false |
+| 2016 | arm | Arm — Armv8.2-A crypto additions specified | SHA-512, SHA-3/Keccak helpers, SM3, SM4. No new SHA-256 operations. | false | false | true | true | false | true |
+| 2016 | arm | Arm — SVE announced | Scalable vectors, 128–2048 bits per implementation. No crypto-specific operations. | true | false | false | false | false | false |
+| 2017 | x86 | Intel Skylake-SP / -X / -W | AVX-512 reaches Xeon and HEDT. Neither client Skylake (2015) nor these server parts had SHA Extensions, while the cheaper Goldmont parts did. | true | false | false | false | false | false |
+| 2017 | x86 | AMD Zen | First AMD implementation of SHA Extensions. Vector execution was 128 bits wide. | false | true | false | false | false | false |
+| 2019 | x86 | Intel Ice Lake | First Core CPU with both AVX-512 and SHA Extensions; `VAES` / `VPCLMULQDQ` / `GFNI` widen AES-family work to 512 bits. SHA-256 instructions stay 128-bit. | true | true | false | false | true | false |
+| 2019 | x86 | AMD Zen 2 | Vector execution datapaths widened 128 → 256 bits. No AVX-512. | true | false | false | false | false | false |
+| 2019 | arm | Arm — SVE2 announced (Armv9-A followed in 2021) | Optional scalable-vector AES, SHA-3 and SM4 operations. No scalable-vector SHA-256. | false | false | true | false | true | true |
+| 2022 | x86 | AMD Zen 4 | AVX-512 ISA (32 registers, rotates, ternary logic) executed on 256-bit datapaths. | true | false | false | false | false | false |
+| 2022 | arm | Arm — SME2 specified | Scalable Matrix Extension 2. In streaming SVE mode, entered with `SMSTART`, a subset of SVE2 instructions runs at the streaming vector length (128–2048 bits, implementation-defined) — wide vectors even on cores whose ordinary SIMD is 128-bit NEON. No crypto-specific instructions are available in streaming mode. | true | false | false | false | false | false |
+| 2024 | x86 | AMD Zen 5 (desktop/server) | Vector execution datapaths widened 256 → 512 bits. Mobile variants are narrower. | true | false | false | false | false | false |
+| 2024 | x86 | Intel Lunar Lake / Arrow Lake | SHA-512, SM3, SM4 instructions. No new SHA-256 instructions; no AVX-512 exposed. | false | false | false | true | false | true |
+| 2024 | arm | Apple M4 | First widely shipped SME2 hardware. Streaming vector length is 512 bits, so streaming-mode SVE2 provides 512-bit integer vectors on a chip with 128-bit NEON and no non-streaming SVE. Caveats: not every SVE2 instruction is legal in streaming mode, and the SME unit is reportedly shared by cores of a cluster rather than per core. | true | false | false | false | false | false |
+
+```timeline
+x: year
+marker: arch
+```
+
+> format: mdty
+> version: 1.0
+> count: 1
+
+# Sources
+
+| id: str | url: url | note: str |
+|---------|---------|-----------|
+| cpu-crypto-history | https://zooko.github.io/cpu-crypto-support-history/htmlversion.html | SIMD & crypto acceleration timeline — x86 and Arm, 2010–2024 |

@@ -1,0 +1,57 @@
+%% A presentation-layer example: theme metadata, glyph columns, cards and panes.
+<!-- The same document renders as a page and as a slide deck:
+     mdty convert examples/team-cards.mdty --to html
+     mdty convert examples/team-cards.mdty --to reveal --out team-cards.reveal.html -->
+
+> format: mdty
+> version: 1.0
+> title: Platform team, Q3
+> description: Who does what — as cards, as panes, as a deck.
+> count: 4
+> theme: default
+> scheme: auto
+
+# Team
+
+| name: str | role: str | focus: str | icon: str @ui.glyph | on-call: bool @ui.check(glyph=circle-check) |
+|-----------|-----------|------------|----------------------|---------------------------------------------|
+| Ada | Compiler | SIMD backends | rocket | true |
+| Grace | Runtime | Scheduling | star | true |
+| Alan | Crypto | Constant-time code | shield | false |
+| Barbara | Tooling | Releases and docs | bulb | true |
+
+```cards
+title: name
+body: role
+icon: icon
+columns: 4
+```
+
+# On-call rotation
+
+| week: str | who: str | notes: str | icon: str @ui.glyph |
+|-----------|----------|------------|----------------------|
+| W36 | Ada | compiler week | calendar |
+| W37 | Grace | runtime week | clock |
+| W38 | Alan | crypto week | lock |
+
+```panes
+title: week
+body: notes
+icon: icon
+```
+
+# Deck
+
+| title: str | body: str | notes: str |
+|------------|-----------|------------|
+| Platform team | Four engineers, four surfaces. | Introduce the team |
+| Cards first | Every row of a dataset can become a card, a pane or a slide. | Same data, three views |
+| Themes | Colour tokens come from a theme — `default` or `contrast`. | `--theme contrast` restyles everything |
+| htmx | Pages are htmx-native: `hx-boost` on the body, `hx-get` on server-backed panes. | Pass `--no-htmx` for a scriptless page |
+
+```slides
+title: title
+body: body
+notes: notes
+```

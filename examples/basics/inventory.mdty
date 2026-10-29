@@ -1,0 +1,56 @@
+%% Every scalar type, every modifier, every sentinel — the type system in one page.
+<!-- Render it: mdty convert examples/basics/inventory.mdty --to html
+     Validate it: mdty validate examples/basics/inventory.mdty -->
+
+> format: mdty
+> version: 1.0
+> title: Type inventory
+> description: One column per scalar, plus the modifiers that refine them.
+> count: 3
+
+# Types
+
+| id: uuid | slug: str [[a-z0-9-]+] | name: str "Asset" | kind: enum(server\|service\|dataset) = server | size_gb: float [0.1..4096] | owners: str[] | address: {city: str, zip: str} | docs: url? | contact: email | live: bool | since: datetime | window: time? |
+|----------|----------------------|-------------------|--------------------------------------------|--------------------------|-------------------|-----------------------------|-----------|-----------------|------|-------------------|---------------|
+| 6f9a1c2e-5b47-4a11-9c8e-2f0b1d4a7c31 | edge-01 | Edge node | server | 12.5 | ada, grace | {city: Berlin, zip: 10115} | https://example.com/edge-01 | ops@example.com | true | 2024-03-04T10:15:00Z | 02:30 |
+| 0b7d4e18-9c25-4f38-b1a2-7e6d5c4b3a29 | cache-02 | Cache tier | service | 3.75 | grace | {city: Lisbon, zip: 1100} | https://example.com/cache-02 | ops@example.com | true | 2024-07-21T08:00:00+02:00 | |
+| 24c9f6ad-3e8b-4d72-8f15-0a9c8b7d6e54 | lake-03 | Raw lake | dataset | 4096 | ada, alan, grace | {city: Raleigh, zip: 27601} | | data@example.com | false | 2025-01-02T23:59:59Z | |
+
+# Sentinels
+
+%% Three ways to say "no information", one way to say "nothing", and one float.
+
+| cell: str? | number: float? |
+|------------|---------------|
+| | 1.5 |
+| UNKNOWN | nan |
+| N/A | null |
+| null | 0 |
+
+- **empty** → `MISSING`: the writer's source had nothing here.
+- `UNKNOWN` → the source *could* have a value but does not know it.
+- `N/A` → the value does not apply to this row.
+- `null` → explicitly empty (only legal on an optional column, `T?`).
+- `nan` → not a number, for float columns.
+
+# Cell shapes
+
+%% One cell can carry more than a word: inline rich text, a multi-line value,
+%% a dotted column path (a nested object in tabular form) and arrays with
+%% quoting rules of their own.
+
+| id: int | summary: str | notes: str? | address.city: str | address.zip: str | tags: str[] |
+|---------|--------------|-------------|------------------|-----------------|-------------|
+| 1 | **Alpha** is *primary* and `typed` — see [docs](https://example.com/alpha) | `line one
+line two` | Berlin | 10115 | vip, team |
+| 2 | Plain **Beta** | `one\ntwo` stays single-line | Lisbon | 1100 | "a, b", c |
+| 3 | Escaped \| pipe, and "" is an empty string | | Raleigh | 27601 | [] |
+
+- `**bold**`, `*em*`, `` `code` `` and `[text](url)` are the inline subset a
+  `str` cell may carry — only `http`, `https` and `mailto` links are emitted.
+- A backtick-wrapped cell may span lines; inside a single-line cell `\n` is an
+  escape.  Both land as newlines in the value.
+- `address.city` + `address.zip` are **dot-path columns**: one flat table that
+  serialises to a nested object (the inline form is `address: {city: str, zip: str}`).
+- `"a, b", c` quotes an array element that contains a comma; `\|` is a
+  literal pipe; `[]` is an empty array; `""` is an empty string, not `MISSING`.

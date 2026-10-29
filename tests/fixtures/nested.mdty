@@ -1,0 +1,9 @@
+> format: mdty
+> version: 1.0
+
+# People
+
+| name: str | address: {city: str, zip: str} | age: int? [0..150] "age in years" |
+|-----------|----------------------------------|-----------------------------------|
+| Alice     | {city: NYC, zip: 10001}          | 30                                |
+| Bob       | {city: LA, zip: 90001}           | 200                               |

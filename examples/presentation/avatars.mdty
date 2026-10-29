@@ -1,0 +1,49 @@
+%% Entity avatars: `@ui.avatar` resolves an image per row through a provider chain.
+<!-- mdty convert examples/presentation/avatars.mdty --to html --out avatars.html
+     Remote avatars (Gravatar, favicon, DiceBear) degrade without a script: a browser shows an <object>'s
+     content when the image fails to load, down to offline initials. `--no-avatar-network` / an untrusted
+     render keeps the page self-contained. List the providers and kinds: `mdty avatars list`. -->
+
+> format: mdty
+> version: 1.0
+> title: Entity avatars
+> description: People, organizations and things — each with the best avatar its row knows.
+> count: 3
+> theme: default
+> scheme: auto
+
+# People
+
+The chain tries the row's own `photo`, then Gravatar from a precomputed `gravatar` hash (never an email),
+then the `contact` kind's DiceBear art, and always ends on offline initials.
+
+| name: str @ui.avatar(kind=contact, src=photo, hash=gravatar) | role: str | photo: str? @ui.hidden | gravatar: str? @ui.hidden |
+|--------------------------------------------------------------|-----------|-------------|-----------------|
+| Ada Quill | chair | | 205e460b479e2e5b48aec07710c08d50 |
+| Bo Marsh | member | https://example.org/photos/bo.png | |
+| Cy Dunn | member | | |
+
+# Organizations
+
+A `domain` column brings the favicon/logo providers in; the `organization` kind frames them as rounded squares.
+
+| org: str @ui.avatar(kind=organization, domain=site, size=32) | site: str? | members: int |
+|--------------------------------------------------------------|-------------|--------------|
+| OpenSSL | openssl.org | 14 |
+| Example Labs | example.org | 3 |
+| Unlisted Co | | 1 |
+
+# Things
+
+Any entity kind has a look: the kind picks the DiceBear collection (`mdty avatars list`), `seed` keeps it stable.
+
+| thing: str @ui.avatar(kind=repository, seed=slug, providers=dicebear+initials) | slug: str | kind: str |
+|------------------------------------------------------------------------------|-----------|-----------|
+| openssl/openssl | openssl-openssl | repository |
+| Advisory committee | advisory-committee | group |
+
+```cards
+title: thing
+body: kind
+columns: 2
+```

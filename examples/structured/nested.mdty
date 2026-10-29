@@ -1,0 +1,49 @@
+%% Nested data in the three shapes a typed table allows, and what each target
+%% does with them: inline objects, dot-path columns and objects inside arrays.
+<!-- Render it:  mdty convert examples/structured/nested.mdty --to html
+     Compare:    --to csv   → dotted columns (address.city)
+                 --to json  → nested objects
+                 --to md    → key: value pairs, braced elements -->
+
+> format: mdty
+> version: 1.0
+> title: Nested data
+> description: One flat table whose values are structures — rendered per target, not dumped as JSON.
+> count: 2
+
+# Sites
+
+%% `address.city` / `address.zip` are **dot-path columns**: two columns that
+%% read as one object.  `geo` and `host` are **inline objects** — one column
+%% each, with a nested object inside `host` and objects inside the `geo`
+%% array.  The type system declares the shape; every renderer honours it.
+
+| name: str | address.city: str | address.zip: str | geo: {lat: float, lon: float}[] | host: {region: {code: str, zone: int}, rack: str} |
+|-----------|------------------|-----------------|------------------------------------------|---------------------------------------------------|
+| edge-01 | Berlin | 10115 | {lat: 52.52, lon: 13.4}, {lat: 52.39, lon: 13.06} | {region: {code: eu-central, zone: 1}, rack: r4} |
+| cache-02 | Lisbon | 1100 | {lat: 38.72, lon: -9.14} | {region: {code: eu-west, zone: 2}, rack: r1} |
+
+```cards
+title: name
+body: host
+columns: 2
+heading: Where they run
+```
+
+# How each target renders a structure
+
+| target: str | nested value: str "A nested value becomes" | the array: str "An array of objects becomes" |
+|-------------|---------------------------------------------|------------------------------------------|
+| html | inline `key: value` pairs, values muted — never JSON | one nested group per element, separated by a dot |
+| md | `region: code: eu-central, zone: 1` | `({lat: 1, lon: 2}, {lat: 3, lon: 4})` — braced, so the groups stay apart |
+| csv | **flattened columns**: `host.region.code`, `host.region.zone` | one JSON cell — a list is not a set of columns |
+| json | the object it always was | an array of objects |
+| mdty | the source form, re-emitted | quoted elements (they contain commas) |
+
+- Structures are **data, not strings**: no renderer dumps raw JSON into a cell
+  you are meant to read, and none of them flattens a value away.
+- Column order is the author's: a flattening target keeps the declared field
+  order first, then any extra key the data carries.
+- `address.city` + `host.region.code` show the two nesting routes together:
+  dot-path columns stay tabular and sortable, inline objects hold genuinely
+  atomic blobs — and a nested object can nest again.
