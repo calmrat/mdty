@@ -1,6 +1,6 @@
 [project]
 name = "bdutils-mdtyparse"
-version = "0.1.0-53"
+version = "0.1.0-54"
 description = "Typed Markdown (TMD) v1.0 parser — .mdty / .mdtyped structured data"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -32,10 +32,10 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "ruff>=0.16.4",
+    "ruff>=0.17.3",
     "pytest>=8",
     "pytest-asyncio>=0.23",
-    "ty>=0.0.74",
+    "ty>=0.0.95",
 ]
 
 [tool.pytest.ini_options]
