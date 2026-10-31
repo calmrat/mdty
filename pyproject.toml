@@ -1,6 +1,6 @@
 [project]
 name = "bdutils-mdtyparse"
-version = "0.1.0-56"
+version = "0.1.0-57"
 description = "Typed Markdown (TMD) v1.0 parser — .mdty / .mdtyped structured data"
 readme = "README.md"
 requires-python = ">=3.14"

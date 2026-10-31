@@ -9,6 +9,8 @@ numbers live in exactly one place.
 
 from dataclasses import dataclass
 
+from bdutils_corezero.web_vocabulary import SAFE_LINK_SCHEMES_WITH_TEL
+
 __all__ = [
     "ProseCode",
     "ProseDocument",
@@ -75,7 +77,7 @@ class ProseProfile:
 DEFAULT_PROFILE = ProseProfile(
     version=1,
     links=ProseLinks(
-        schemes=frozenset({"http", "https", "mailto", "tel"}),
+        schemes=SAFE_LINK_SCHEMES_WITH_TEL,
         trailing_punctuation=".,:;!?*_~'\"",
         email_scheme="mailto",
     ),

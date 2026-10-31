@@ -21,6 +21,7 @@ import re
 from collections.abc import Collection, Iterator
 from dataclasses import replace
 
+from bdutils_corezero.web_vocabulary import DANGEROUS_URL_SCHEMES, SAFE_LINK_SCHEMES_WITH_TEL
 from bdutils_identityzero import parse_entity_urn
 
 from .codes import Code, Severity
@@ -48,11 +49,11 @@ from .language.writer import write_type
 from .prose.text import WEAK_LINK_TEXTS, bare_target
 
 #: Schemes any link may use.
-STANDARD_SCHEMES = frozenset({"http", "https", "mailto", "tel"})
+STANDARD_SCHEMES = SAFE_LINK_SCHEMES_WITH_TEL
 #: Schemes the platform's own stores answer (the host registers them, §3.4); a caller may pass its own set.
 DEFAULT_HOST_SCHEMES = frozenset({"urn", "blob", "doc", "kb", "bundle"})
 #: Schemes that execute or exfiltrate when followed: never links, always an error.
-DANGEROUS_SCHEMES = frozenset({"javascript", "data", "vbscript", "file"})
+DANGEROUS_SCHEMES = DANGEROUS_URL_SCHEMES
 
 #: ``blob:<sha256>`` — the content address of an asset.
 _BLOB_RE = re.compile(r"^blob:[0-9a-f]{64}$")

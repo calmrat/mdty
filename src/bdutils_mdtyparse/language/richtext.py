@@ -24,8 +24,10 @@ from dataclasses import dataclass
 from enum import StrEnum
 from urllib.parse import urlparse
 
+from bdutils_corezero.web_vocabulary import SAFE_LINK_SCHEMES
+
 #: Link schemes a renderer may emit.  Anything else stays literal text.
-SAFE_SCHEMES = frozenset({"http", "https", "mailto"})
+SAFE_SCHEMES = SAFE_LINK_SCHEMES
 
 _LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 
