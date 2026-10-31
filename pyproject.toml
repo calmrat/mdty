@@ -53,6 +53,10 @@ filterwarnings = [
 # (the in-process CLI app, real docsparse import) and `slow` tests run with
 # `pytest -m integration` / `-m slow`, or everything with `pytest -m ''`.
 addopts = "-p bdutils_corezero.testing.tiers -m 'not integration and not slow'"
+# The heaviest integration files (measured instruction cost): the `extended` lane (--extended / --full), not --integration.
+bdutils_extended_paths = [
+    "tests/test_cli.py",
+]
 bdutils_integration_fixtures = ["mdty_cli"]
 bdutils_integration_paths = ["tests/test_cli.py"]
 
