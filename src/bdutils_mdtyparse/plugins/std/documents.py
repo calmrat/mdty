@@ -17,6 +17,8 @@ fail with a precise message — "syntax 'pdf' (application/pdf) is declared,
 but no installed plugin converts to it" — instead of "unknown target".
 """
 
+from bdutils_corezero.media_types import ImageMime
+
 from ...protocol import Support
 from ..base import PluginInfo, SimplePlugin, Syntax, SyntaxKind
 
@@ -78,7 +80,7 @@ PLUGIN = SimplePlugin(
         ),
         Syntax(
             "svg",
-            "image/svg+xml",
+            ImageMime.SVG,
             SyntaxKind.IMAGE,
             (".svg",),
             "Scalable Vector Graphics — text XML.",
@@ -86,7 +88,7 @@ PLUGIN = SimplePlugin(
         ),
         Syntax(
             "png",
-            "image/png",
+            ImageMime.PNG,
             SyntaxKind.IMAGE,
             (".png",),
             "Portable Network Graphics — binary bytes.",
