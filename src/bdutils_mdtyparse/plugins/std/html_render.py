@@ -24,6 +24,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from urllib.parse import quote
 
+from bdutils_corezero.media_types import RASTER_WEB_MIMES, ImageMime
 from bdutils_identityzero.normalize import slug_key
 
 from ...exceptions import MdtyConversionError, MdtyError
@@ -51,8 +52,8 @@ UNTRUSTED_CSP = (
 
 #: Raster MIME types an untrusted render may inline as a data-URI image (svg goes through ``<img>``
 #: as ``image/svg+xml``, which cannot run script, and is handled by name).
-UNTRUSTED_RASTER_MIMES = frozenset({"image/png", "image/jpeg", "image/webp", "image/gif"})
-SVG_MIME = "image/svg+xml"
+UNTRUSTED_RASTER_MIMES = RASTER_WEB_MIMES
+SVG_MIME = ImageMime.SVG
 #: Embed syntaxes the trusted render inlines verbatim — the ones an untrusted render never does.
 INLINE_SYNTAXES = frozenset({"svg", "html"})
 
