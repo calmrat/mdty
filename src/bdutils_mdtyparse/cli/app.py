@@ -19,6 +19,7 @@ from pathlib import Path
 
 import typer
 from bdutils_checkszero import CheckReport, Group, Level, compare
+from bdutils_corezero.units import BYTES_PER_KIB, BYTES_PER_MIB
 from rich.table import Table
 
 from bdutils_mdtyparse import __version__
@@ -46,6 +47,11 @@ from bdutils_mdtyparse.vocabulary.resources import COLOR_TOKENS, DEFAULT_AVATAR_
 
 from .errors import clean_errors, console
 from .settings import load_settings
+
+#: A provider URL longer than this is cut when listed.
+_URL_SHOWN_CHARS = 110
+#: ...keeping this many characters before the ellipsis.
+_ELLIPSIS_KEEP = 107
 
 app = typer.Typer(
     name="mdty",
@@ -569,11 +575,11 @@ def _text(payload: str | bytes) -> str:
 def _size_label(payload: str | bytes) -> str:
     """Human size for the ``wrote …`` line (text counts its UTF-8 bytes)."""
     size = len(payload.encode("utf-8")) if isinstance(payload, str) else len(payload)
-    if size < 1024:
+    if size < BYTES_PER_KIB:
         return f"{size} B"
-    if size < 1024 * 1024:
-        return f"{size / 1024:.1f} kB"
-    return f"{size / (1024 * 1024):.1f} MB"
+    if size < BYTES_PER_MIB:
+        return f"{size / BYTES_PER_KIB:.1f} kB"
+    return f"{size / BYTES_PER_MIB:.1f} MB"
 
 
 # ── to-json ────────────────────────────────────────────────────────────────
@@ -1169,7 +1175,7 @@ def avatars_resolve(
         console.print("[yellow]no provider resolved an avatar (the chain is empty)[/yellow]")
         raise typer.Exit(code=1)
     for avatar in avatars:
-        shown = avatar.url if len(avatar.url) <= 110 else avatar.url[:107] + "…"
+        shown = avatar.url if len(avatar.url) <= _URL_SHOWN_CHARS else avatar.url[:_ELLIPSIS_KEEP] + "…"
         console.print(
             f"[bold]{avatar.provider}[/bold]  {'remote' if avatar.network else 'self-contained'}  {shown}"
         )

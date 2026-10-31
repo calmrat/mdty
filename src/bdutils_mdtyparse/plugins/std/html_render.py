@@ -41,6 +41,17 @@ from ..base import ConvertOptions, Syntax, SyntaxKind
 from .prose_html import PROSE_CSS, SECTION_HEADING_OFFSET, render_prose
 from .theme import DEFAULT_THEME, LAYOUTS
 
+#: A multi-column layout has at least this many columns...
+_COLUMNS_MIN = 1
+#: ...and at most this many.
+_COLUMNS_MAX = 6
+#: An avatar is at least this many pixels...
+_AVATAR_SIZE_MIN = 8
+#: ...and at most this many.
+_AVATAR_SIZE_MAX = 256
+#: HTML has headings h1 to h6.
+_HEADING_LEVEL_MAX = 6
+
 # ── Renderer constants (named — no magic numbers in the layout code) ────────
 
 #: What an untrusted standalone page may load: nothing but its own inline styles and data-URI media
@@ -272,7 +283,11 @@ def dataset_layout(ds: Dataset) -> tuple[str | None, int | None]:
         return None, None
     columns = annotation.arg("columns")
     # ``annotation.arg`` returns str | None; only a literal 1-6 is a width.
-    width = int(columns) if columns is not None and columns.isdigit() and 1 <= int(columns) <= 6 else None
+    width = (
+        int(columns)
+        if columns is not None and columns.isdigit() and _COLUMNS_MIN <= int(columns) <= _COLUMNS_MAX
+        else None
+    )
     return annotation.arg("mode") or None, width
 
 
@@ -714,7 +729,7 @@ def render_cards_block(block: Block, ds: Dataset, options: ConvertOptions) -> st
 
 def _grid_columns(value: str | None) -> int:
     """``columns:`` as a grid width — a literal 1-6, defaulting quietly."""
-    if value is not None and value.isdigit() and 1 <= int(value) <= 6:
+    if value is not None and value.isdigit() and 1 <= int(value) <= _HEADING_LEVEL_MAX:
         return int(value)
     return _CARD_COLUMNS
 
@@ -1179,7 +1194,11 @@ def _avatar_cell(name: str, col: Column, ds: Dataset, row: Sequence[object], opt
     if annotation is None or resources is None:
         return label
     size_arg = annotation.arg("size") or ""
-    size = int(size_arg) if size_arg.isdigit() and 8 <= int(size_arg) <= 256 else _AVATAR_DEFAULT_SIZE
+    size = (
+        int(size_arg)
+        if size_arg.isdigit() and _AVATAR_SIZE_MIN <= int(size_arg) <= _AVATAR_SIZE_MAX
+        else _AVATAR_DEFAULT_SIZE
+    )
     request = AvatarRequest(
         name=name.strip(),
         kind=annotation.arg("kind") or "user",

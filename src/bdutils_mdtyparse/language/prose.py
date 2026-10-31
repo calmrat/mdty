@@ -27,6 +27,9 @@ from enum import StrEnum
 from .lexer import closes_code_fence, code_fence_open, split_lines
 from .limits import TRUSTED_LIMITS, Limit, ParseLimits
 
+#: CommonMark: a code fence may be indented by at most this many spaces.
+MAX_FENCE_INDENT = 3
+
 #: First characters of a node's text hashed for its identity (16 hex = 64 bits: a change detector, not a signature).
 HASH_HEX_CHARS = 16
 
@@ -192,7 +195,7 @@ def scan(
         if not line.strip():
             i += 1
             continue
-        fence = code_fence_open(line) if _indent(line) <= 3 else None
+        fence = code_fence_open(line) if _indent(line) <= MAX_FENCE_INDENT else None
         if fence is not None:
             char, length, info = fence
             j = i + 1

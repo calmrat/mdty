@@ -21,7 +21,8 @@ from ..exceptions import MdtyError
 from ..language.parser import parse, parse_file
 from ..plugins import default_registry
 
-#: The targets docsparse's plugin brings (``mdty.docsparse``) — binary, slow, opt-in.
+#: The targets docsparse's plugin brings (``mdty.docsparse``) — binary, slow, opt-in. mdtyparse cannot import docsparse (docsparse depends on
+#: it), so the words are spelled here and PINNED to docsparse's ``RenderTarget`` by ``docsparse/tests/test_mdty_plugin.py``.
 DOCUMENT_TARGETS: tuple[str, ...] = ("pdf", "docx", "xlsx")
 
 

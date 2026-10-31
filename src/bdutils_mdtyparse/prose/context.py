@@ -16,6 +16,9 @@ from ..language.limits import Limit, ParseLimits
 from .dom import Element, Tag, element
 from .profile import ProseProfile
 
+#: A heading offset shifts h1 down by at most this many levels (h6 is the floor).
+MAX_HEADING_OFFSET = 5
+
 __all__ = ["Ctx", "ImageMode", "ProseOptions", "SoftBreak", "WorkBudget"]
 
 
@@ -44,8 +47,8 @@ class ProseOptions:
     allow_relative_links: bool = False  # a scheme-less link target is refused unless this is set
 
     def __post_init__(self) -> None:
-        if not 0 <= self.heading_offset <= 5:
-            msg = "heading_offset must be between 0 and 5"
+        if not 0 <= self.heading_offset <= MAX_HEADING_OFFSET:
+            msg = f"heading_offset must be between 0 and {MAX_HEADING_OFFSET}"
             raise ValueError(msg)
 
 

@@ -33,6 +33,9 @@ from .plugins import BlockType, Syntax, default_registry
 from .vocabulary import ColumnRole, ParamKind, Taxonomy
 from .vocabulary.resources import COLOR_TOKENS, SCHEME_VALUES, Resources
 
+#: The most columns a layout block may declare.
+_COLUMNS_MAX = 6
+
 type _At = tuple[int | None, int | None]
 """A source position: ``(line, col)``, either part ``None`` when unknown."""
 
@@ -930,7 +933,7 @@ def _validate_layouts(ds: Dataset, resources: Resources, issues: list[Issue]) ->
             )
         )
     columns = annotation.arg("columns")
-    if columns and (not columns.isdigit() or not 1 <= int(columns) <= 6):
+    if columns and (not columns.isdigit() or not 1 <= int(columns) <= _COLUMNS_MAX):
         issues.append(
             _issue(
                 "warning",
