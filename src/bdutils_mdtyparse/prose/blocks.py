@@ -21,7 +21,6 @@ _QUOTE_LINE = re.compile(r"^ {0,3}> ?(.*)$")
 _ORDERED = re.compile(r"^( {0,3})(\d{1,9})([.)])[ \t]+(.*)$")
 _DELIMITER_CELL = re.compile(r"^:?-+:?$")
 _MAX_ITEM_GAP = 4
-_TAB = 4
 _ALIGN_CENTER = "center"
 _ALIGN_LEFT = "left"
 _ALIGN_RIGHT = "right"
