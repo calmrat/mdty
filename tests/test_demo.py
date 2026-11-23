@@ -14,7 +14,6 @@ from bdutils_mdtyparse.tools.demo import (
     DOCUMENT_TARGETS,
     STATIC_TARGETS,
     available_targets,
-    exports_for,
     find_examples,
     rebuild,
     target,
@@ -29,13 +28,13 @@ def test_the_static_targets_are_all_available():
 
 
 def test_exports_cover_every_target_once():
-    directories = [exports_for(name) for name in ALL_TARGETS]
-    assert len({directory for directory, _ in directories}) == len(ALL_TARGETS)
+    directories = {target(name).directory for name in ALL_TARGETS}
+    assert len(directories) == len(ALL_TARGETS)
 
 
 def test_an_unknown_target_is_refused():
     with pytest.raises(MdtyError, match="unknown target"):
-        exports_for("nope")
+        target("nope")
 
 
 def test_an_index_is_written_in_the_target_type_or_the_markdown_baseline():

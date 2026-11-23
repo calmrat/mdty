@@ -8,6 +8,9 @@ a later phase understands.
 
 ## [Unreleased]
 
+### Removed (2026-11-23)
+- `tools.demo.exports_for` (a two-field wrapper of `target()`; callers read `target(name).directory` / `.suffix`).
+
 ### Security
 - `@ui.avatar`: a row's own remote `src` photo renders as a CSS background layer, never an `<object>` (an object runs
   the script of an attacker-hosted SVG); the URL is percent-encoded so it cannot leave its `style` attribute.

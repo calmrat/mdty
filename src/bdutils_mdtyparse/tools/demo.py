@@ -97,12 +97,6 @@ def target(name: str) -> Target:
     raise MdtyError(f"unknown target {name!r} (known: {', '.join(ALL_TARGETS)})")
 
 
-def exports_for(target_name: str) -> tuple[str, str]:
-    """``(directory, suffix)`` for a target id."""
-    spec = target(target_name)
-    return spec.directory, spec.suffix
-
-
 def find_examples(examples: Path, only: Sequence[str] = ()) -> list[Path]:
     """Every ``*.mdty`` under *examples*, filtered by the ``--only`` globs."""
     found = sorted(path for path in examples.rglob("*.mdty") if "_demo" not in path.parts)
