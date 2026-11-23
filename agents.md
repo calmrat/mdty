@@ -7,7 +7,7 @@
 > boundary (no raw tracebacks); default suite hermetic and lean (the
 > `suite-under-5s` hook holds it to this repo's instruction budget; no test
 > touches a real database — heavier hermetic tests sit behind `pytest -m slow`); ruff/ty scope
-> `src/` only; commit here, then pin at the root; async-native, Python 3.14.
+> `src/` only; commit here, then pin at the root; async-native, Python 3.15.
 
 ## Identity
 
@@ -31,7 +31,7 @@ CLI/library/presentation guide; `CHANGELOG.md` the phase history;
 
 ## Toolchain
 
-- Python >=3.14, uv workspace member (`uv sync` at the monorepo root). Deps:
+- Python >=3.15, uv workspace member (`uv sync` at the monorepo root). Deps:
   `bdutils-corezero` (paths/settings/logging), `bdutils-identityzero`
   (`slug_key` for html anchors), `typer` + `rich`, `pydantic-settings` (config
   only), `email-validator` (the `email` scalar), `loguru`. `language/` imports
