@@ -144,6 +144,12 @@ fail() { # fail <what>
   exit 1
 }
 
+# Warm-up, OUTSIDE the measured run: a cold bytecode cache measures the COMPILER, not the lane. Every module the
+# lane imports is compiled on first use, and that cost lands in the sample: a 12.6 G lane measured 79 G and then
+# 30 G right after a commit and a fresh `uv sync` (2026-11-26, twice in one afternoon), failing a hook whose whole
+# point is a load-independent number. One collection pass imports everything the tests will import.
+(cd "$SUITE_DIR" && timeout -k 5 "$TIMEOUT_S" "$PY" -m pytest -q --collect-only >/dev/null 2>&1) || true
+
 run_once
 [ "$RUN_RC" -eq 0 ] || fail "failed"
 
