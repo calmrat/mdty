@@ -16,8 +16,6 @@ import functools
 import re
 from pathlib import Path
 
-import pytest
-
 from bdutils_mdtyparse import Document, parse_file, validate
 from bdutils_mdtyparse.plugins import default_registry
 
@@ -157,24 +155,28 @@ def test_every_example_rewrites_to_a_clean_canonical_file(tmp_path):
         assert registry.convert(parse_file(target), "mdty") == canonical
 
 
-@pytest.mark.parametrize("path", [pytest.param(p, id=str(p.relative_to(EXAMPLES))) for p in EVERY_EXAMPLE])
-class TestEveryExample:
-    """One contract per file: it parses, it validates clean, and it converts."""
+# One contract per file — it parses, it validates clean, and it converts — each checked for every example.
 
-    def test_validates_clean(self, path: Path):
+
+def test_every_example_validates_clean():
+    for path in EVERY_EXAMPLE:
         issues = validate(_parsed(path))
-        assert [issue.message for issue in issues] == []
+        assert [issue.message for issue in issues] == [], path.name
 
-    def test_renders_text_targets(self, path: Path):
+
+def test_every_example_renders_the_text_targets():
+    for path in EVERY_EXAMPLE:
         for target in ("html", "mdty", "md", "json", "csv", "reveal"):
             rendered = _rendered(path, target)
             assert rendered, f"{target} produced nothing for {path.name}"
 
-    def test_a_deck_carries_no_page_components(self, path: Path):
-        """Cards and panes are page layout; a deck shows the data itself."""
+
+def test_a_deck_carries_no_page_components():
+    """Cards and panes are page layout; a deck shows the data itself."""
+    for path in EVERY_EXAMPLE:
         deck = _rendered(path, "reveal")
-        assert 'class="slides"' in deck
-        assert "mdty-cards" not in deck and "mdty-panes" not in deck
+        assert 'class="slides"' in deck, path.name
+        assert "mdty-cards" not in deck and "mdty-panes" not in deck, path.name
 
 
 def test_example_extends_a_template():

@@ -158,12 +158,12 @@ def _cell_document(value: object, spec: TypeSpec | None = None) -> Document:
     )
 
 
-@pytest.mark.parametrize("value", TRICKY_STRINGS, ids=repr)
-def test_tricky_strings_round_trip(value: str):
-    written = write_document(_cell_document(value))
-    parsed = parse(written)
-    assert parsed.datasets[0].rows == [[value]]
-    assert write_document(parsed) == written
+def test_tricky_strings_round_trip():
+    for value in TRICKY_STRINGS:
+        written = write_document(_cell_document(value))
+        parsed = parse(written)
+        assert parsed.datasets[0].rows == [[value]], repr(value)
+        assert write_document(parsed) == written, repr(value)
 
 
 def test_sentinels_round_trip():

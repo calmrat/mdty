@@ -42,20 +42,21 @@ def _canonical(text: str) -> str:
 # ── the golden corpus ─────────────────────────────────────────────────────
 
 
-@pytest.mark.parametrize("path", [pytest.param(p, id=p.name) for p in GOLDEN_INPUTS])
-def test_the_canonical_form_of_each_corpus_file_is_pinned(path: Path):
-    golden = (CORPUS / f"{path.stem}.canonical.mdty").read_text(encoding="utf-8")
-    assert _canonical(path.read_text(encoding="utf-8")) == golden
+def test_the_canonical_form_of_each_corpus_file_is_pinned():
+    for path in GOLDEN_INPUTS:
+        golden = (CORPUS / f"{path.stem}.canonical.mdty").read_text(encoding="utf-8")
+        assert _canonical(path.read_text(encoding="utf-8")) == golden, path.name
 
 
-@pytest.mark.parametrize("path", [pytest.param(p, id=str(p.relative_to(ROOT))) for p in EVERY_FILE])
-def test_mdty_to_mdty_is_lossless_and_a_fixed_point(path: Path):
-    first = parse(path.read_text(encoding="utf-8"))
-    written = write_document(first)
-    second = parse(written)
-    assert to_jsonable_document(second) == to_jsonable_document(first)  # lossless
-    assert write_document(second) == written  # fixed point
-    assert json.dumps(to_jsonable_document(first), default=str)  # the oracle is plain JSON
+def test_mdty_to_mdty_is_lossless_and_a_fixed_point():
+    for path in EVERY_FILE:
+        name = str(path.relative_to(ROOT))
+        first = parse(path.read_text(encoding="utf-8"))
+        written = write_document(first)
+        second = parse(written)
+        assert to_jsonable_document(second) == to_jsonable_document(first), name  # lossless
+        assert write_document(second) == written, name  # fixed point
+        assert json.dumps(to_jsonable_document(first), default=str), name  # the oracle is plain JSON
 
 
 def test_every_one_point_zero_file_still_parses_to_the_same_data():

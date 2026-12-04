@@ -99,30 +99,31 @@ def test_bad_explicit_ids_are_reported_not_rewritten(text: str, code: str | None
 # ── links in prose (§3.4) ─────────────────────────────────────────────────
 
 
-@pytest.mark.parametrize(
-    ("target", "expected"),
-    [
-        ("https://example.org/x", []),
-        ("mailto:someone@example.org", []),
-        ("tel:+10000000", []),
-        ("/relative/path", []),
-        ("javascript:alert(1)", ["mdty.link.scheme"]),
-        ("JavaScript:alert(1)", ["mdty.link.scheme"]),
-        ("data:text/html,<b>x</b>", ["mdty.link.scheme"]),
-        ("file:///etc/passwd", ["mdty.link.scheme"]),
-        ("gopher://example.org", ["mdty.link.scheme"]),
-        (BLOB, []),
-        ("blob:not-a-hash", ["mdty.link.blob"]),
-        (PERSON, []),
-        ("urn:broken", ["mdty.link.urn"]),
-        (FACT, ["mdty.facts.missing"]),
-        ("#nowhere", ["mdty.link.anchor"]),
-        ("#s", []),
-        ("doc:abc", []),
-    ],
-)
-def test_a_link_is_checked_by_its_scheme(target: str, expected: list[str]):
-    assert codes(f"# S\n\nsee [it]({target}) now\n") == expected
+#: ``(link target, the codes a document linking to it carries)``, one row each.
+LINK_TARGETS: list[tuple[str, list[str]]] = [
+    ("https://example.org/x", []),
+    ("mailto:someone@example.org", []),
+    ("tel:+10000000", []),
+    ("/relative/path", []),
+    ("javascript:alert(1)", ["mdty.link.scheme"]),
+    ("JavaScript:alert(1)", ["mdty.link.scheme"]),
+    ("data:text/html,<b>x</b>", ["mdty.link.scheme"]),
+    ("file:///etc/passwd", ["mdty.link.scheme"]),
+    ("gopher://example.org", ["mdty.link.scheme"]),
+    (BLOB, []),
+    ("blob:not-a-hash", ["mdty.link.blob"]),
+    (PERSON, []),
+    ("urn:broken", ["mdty.link.urn"]),
+    (FACT, ["mdty.facts.missing"]),
+    ("#nowhere", ["mdty.link.anchor"]),
+    ("#s", []),
+    ("doc:abc", []),
+]
+
+
+def test_a_link_is_checked_by_its_scheme():
+    for target, expected in LINK_TARGETS:
+        assert codes(f"# S\n\nsee [it]({target}) now\n") == expected, target
 
 
 def test_a_link_in_code_is_text_not_a_link():

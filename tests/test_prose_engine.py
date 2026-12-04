@@ -18,108 +18,110 @@ def render(source: str, **options: object) -> str:
     return to_html(source, options=ProseOptions(**options)).html  # type: ignore[arg-type]
 
 
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("Hello world", "<p>Hello world</p>"),
-        ("one\n\ntwo", "<p>one</p><p>two</p>"),
-        ("line one\nline two", "<p>line one<br>line two</p>"),
-        ("a  \nb", "<p>a<br>b</p>"),
-        ("a\\\nb", "<p>a<br>b</p>"),
-        (
-            "**bold** and *it* and __b__ and _i_",
-            "<p><strong>bold</strong> and <em>it</em> and <strong>b</strong> and <em>i</em></p>",
-        ),
-        ("***both***", "<p><em><strong>both</strong></em></p>"),
-        ("**a *b* c**", "<p><strong>a <em>b</em> c</strong></p>"),
-        ("~~gone~~", "<p><del>gone</del></p>"),
-        ("snake_case_name and 2 * 3 * 4", "<p>snake_case_name and 2 * 3 * 4</p>"),
-        ("a*b*c", "<p>a<em>b</em>c</p>"),
-        ("`code <b>`", "<p><code>code &lt;b&gt;</code></p>"),
-        ("`` a`b ``", "<p><code>a`b</code></p>"),
-        ("\\*not em\\* and \\\\", "<p>*not em* and \\</p>"),
-        ("# One\n## Two ##\n###### Six", "<h1>One</h1><h2>Two</h2><h6>Six</h6>"),
-        ("#hashtag", "<p>#hashtag</p>"),
-        ("---\n***\n___", "<hr><hr><hr>"),
-        ("para\n---\nmore", "<p>para</p><hr><p>more</p>"),
-        ("- a\n- b", "<ul><li>a</li><li>b</li></ul>"),
-        ("* a\n+ b\n• c", "<ul><li>a</li><li>b</li><li>c</li></ul>"),
-        ("Intro:\n- a\n- b\n\nOutro", "<p>Intro:</p><ul><li>a</li><li>b</li></ul><p>Outro</p>"),
-        ("1. a\n2. b", "<ol><li>a</li><li>b</li></ol>"),
-        ("3) a\n4) b", '<ol start="3"><li>a</li><li>b</li></ol>'),
-        ("- a\n  - b\n    - c", "<ul><li>a<ul><li>b<ul><li>c</li></ul></li></ul></li></ul>"),
-        ("- a\n\n- b", "<ul><li><p>a</p></li><li><p>b</p></li></ul>"),
-        ("- a\n  more", "<ul><li>a<br>more</li></ul>"),
-        (
-            "Highlights:\n- one\n- two\nBest regards",
-            "<p>Highlights:</p><ul><li>one</li><li>two</li></ul><p>Best regards</p>",
-        ),
-        ("1. one\n2. two\nBest regards", "<ol><li>one</li><li>two</li></ol><p>Best regards</p>"),
-        ("> quote\n> more", "<blockquote><p>quote<br>more</p></blockquote>"),
-        ("> a\nlazy", "<blockquote><p>a<br>lazy</p></blockquote>"),
-        ("```\nx < 1\n```", "<pre><code>x &lt; 1\n</code></pre>"),
-        ("```python\nprint(1)\n```", '<pre><code class="language-python">print(1)\n</code></pre>'),
-        ("~~~\nopen fence", "<pre><code>open fence\n</code></pre>"),
-        (
-            "| a | b |\n|:--|--:|\n| 1 | 2 |",
-            '<table><thead><tr><th align="left">a</th><th align="right">b</th></tr></thead>'
-            '<tbody><tr><td align="left">1</td><td align="right">2</td></tr></tbody></table>',
-        ),
-        (
-            "a|b\n-|-\nx|y\nz",
-            "<table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>x</td><td>y</td></tr></tbody></table><p>z</p>",
-        ),
-        (
-            "a|b\n-|-\n1|2|3\n4",
-            "<table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table><p>4</p>",
-        ),
-        (
-            "| `x\\|y` |\n|---|\n| 1 |",
-            "<table><thead><tr><th><code>x|y</code></th></tr></thead><tbody><tr><td>1</td></tr></tbody></table>",
-        ),
-        ("2020. A year", '<ol start="2020"><li>A year</li></ol>'),
-        ("text\n2. no list", "<p>text<br>2. no list</p>"),
-    ],
-)
-def test_the_supported_subset(source: str, expected: str) -> None:
-    assert render(source) == expected
+#: ``(markdown source, expected html)`` — the supported subset, one row each.
+SUPPORTED_SUBSET: list[tuple[str, str]] = [
+    ("Hello world", "<p>Hello world</p>"),
+    ("one\n\ntwo", "<p>one</p><p>two</p>"),
+    ("line one\nline two", "<p>line one<br>line two</p>"),
+    ("a  \nb", "<p>a<br>b</p>"),
+    ("a\\\nb", "<p>a<br>b</p>"),
+    (
+        "**bold** and *it* and __b__ and _i_",
+        "<p><strong>bold</strong> and <em>it</em> and <strong>b</strong> and <em>i</em></p>",
+    ),
+    ("***both***", "<p><em><strong>both</strong></em></p>"),
+    ("**a *b* c**", "<p><strong>a <em>b</em> c</strong></p>"),
+    ("~~gone~~", "<p><del>gone</del></p>"),
+    ("snake_case_name and 2 * 3 * 4", "<p>snake_case_name and 2 * 3 * 4</p>"),
+    ("a*b*c", "<p>a<em>b</em>c</p>"),
+    ("`code <b>`", "<p><code>code &lt;b&gt;</code></p>"),
+    ("`` a`b ``", "<p><code>a`b</code></p>"),
+    ("\\*not em\\* and \\\\", "<p>*not em* and \\</p>"),
+    ("# One\n## Two ##\n###### Six", "<h1>One</h1><h2>Two</h2><h6>Six</h6>"),
+    ("#hashtag", "<p>#hashtag</p>"),
+    ("---\n***\n___", "<hr><hr><hr>"),
+    ("para\n---\nmore", "<p>para</p><hr><p>more</p>"),
+    ("- a\n- b", "<ul><li>a</li><li>b</li></ul>"),
+    ("* a\n+ b\n• c", "<ul><li>a</li><li>b</li><li>c</li></ul>"),
+    ("Intro:\n- a\n- b\n\nOutro", "<p>Intro:</p><ul><li>a</li><li>b</li></ul><p>Outro</p>"),
+    ("1. a\n2. b", "<ol><li>a</li><li>b</li></ol>"),
+    ("3) a\n4) b", '<ol start="3"><li>a</li><li>b</li></ol>'),
+    ("- a\n  - b\n    - c", "<ul><li>a<ul><li>b<ul><li>c</li></ul></li></ul></li></ul>"),
+    ("- a\n\n- b", "<ul><li><p>a</p></li><li><p>b</p></li></ul>"),
+    ("- a\n  more", "<ul><li>a<br>more</li></ul>"),
+    (
+        "Highlights:\n- one\n- two\nBest regards",
+        "<p>Highlights:</p><ul><li>one</li><li>two</li></ul><p>Best regards</p>",
+    ),
+    ("1. one\n2. two\nBest regards", "<ol><li>one</li><li>two</li></ol><p>Best regards</p>"),
+    ("> quote\n> more", "<blockquote><p>quote<br>more</p></blockquote>"),
+    ("> a\nlazy", "<blockquote><p>a<br>lazy</p></blockquote>"),
+    ("```\nx < 1\n```", "<pre><code>x &lt; 1\n</code></pre>"),
+    ("```python\nprint(1)\n```", '<pre><code class="language-python">print(1)\n</code></pre>'),
+    ("~~~\nopen fence", "<pre><code>open fence\n</code></pre>"),
+    (
+        "| a | b |\n|:--|--:|\n| 1 | 2 |",
+        '<table><thead><tr><th align="left">a</th><th align="right">b</th></tr></thead>'
+        '<tbody><tr><td align="left">1</td><td align="right">2</td></tr></tbody></table>',
+    ),
+    (
+        "a|b\n-|-\nx|y\nz",
+        "<table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>x</td><td>y</td></tr></tbody></table><p>z</p>",
+    ),
+    (
+        "a|b\n-|-\n1|2|3\n4",
+        "<table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table><p>4</p>",
+    ),
+    (
+        "| `x\\|y` |\n|---|\n| 1 |",
+        "<table><thead><tr><th><code>x|y</code></th></tr></thead><tbody><tr><td>1</td></tr></tbody></table>",
+    ),
+    ("2020. A year", '<ol start="2020"><li>A year</li></ol>'),
+    ("text\n2. no list", "<p>text<br>2. no list</p>"),
+]
 
 
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("[label](https://example.org/x)", '<p><a href="https://example.org/x">label</a></p>'),
-        ('[label](https://example.org "T")', '<p><a href="https://example.org" title="T">label</a></p>'),
-        ("[m](mailto:a@example.org)", '<p><a href="mailto:a@example.org">m</a></p>'),
-        ("[**b** x](https://example.org)", '<p><a href="https://example.org"><strong>b</strong> x</a></p>'),
-        ("<https://example.org/a>", '<p><a href="https://example.org/a">https://example.org/a</a></p>'),
-        ("<hello@example.org>", '<p><a href="mailto:hello@example.org">hello@example.org</a></p>'),
-        (
-            "see https://example.org/x.",
-            '<p>see <a href="https://example.org/x">https://example.org/x</a>.</p>',
-        ),
-        (
-            "(https://example.org/a_(b))",
-            '<p>(<a href="https://example.org/a_(b)">https://example.org/a_(b)</a>)</p>',
-        ),
-        (
-            "mail jane@example.org, now",
-            '<p>mail <a href="mailto:jane@example.org">jane@example.org</a>, now</p>',
-        ),
-        ("`https://example.org`", "<p><code>https://example.org</code></p>"),
-        (
-            "[https://example.org](https://example.org)",
-            '<p><a href="https://example.org">https://example.org</a></p>',
-        ),
-        (
-            "[unclosed](https://example.org",
-            '<p>[unclosed](<a href="https://example.org">https://example.org</a></p>',
-        ),
-        ("[a][b]", "<p>[a][b]</p>"),
-    ],
-)
-def test_links_and_autolinks(source: str, expected: str) -> None:
-    assert render(source) == expected
+def test_the_supported_subset() -> None:
+    for source, expected in SUPPORTED_SUBSET:
+        assert render(source) == expected, f"{source!r} did not render as the subset says"
+
+
+#: ``(markdown source, expected html)`` — links and autolinks, one row each.
+LINKS_AND_AUTOLINKS: list[tuple[str, str]] = [
+    ("[label](https://example.org/x)", '<p><a href="https://example.org/x">label</a></p>'),
+    ('[label](https://example.org "T")', '<p><a href="https://example.org" title="T">label</a></p>'),
+    ("[m](mailto:a@example.org)", '<p><a href="mailto:a@example.org">m</a></p>'),
+    ("[**b** x](https://example.org)", '<p><a href="https://example.org"><strong>b</strong> x</a></p>'),
+    ("<https://example.org/a>", '<p><a href="https://example.org/a">https://example.org/a</a></p>'),
+    ("<hello@example.org>", '<p><a href="mailto:hello@example.org">hello@example.org</a></p>'),
+    (
+        "see https://example.org/x.",
+        '<p>see <a href="https://example.org/x">https://example.org/x</a>.</p>',
+    ),
+    (
+        "(https://example.org/a_(b))",
+        '<p>(<a href="https://example.org/a_(b)">https://example.org/a_(b)</a>)</p>',
+    ),
+    (
+        "mail jane@example.org, now",
+        '<p>mail <a href="mailto:jane@example.org">jane@example.org</a>, now</p>',
+    ),
+    ("`https://example.org`", "<p><code>https://example.org</code></p>"),
+    (
+        "[https://example.org](https://example.org)",
+        '<p><a href="https://example.org">https://example.org</a></p>',
+    ),
+    (
+        "[unclosed](https://example.org",
+        '<p>[unclosed](<a href="https://example.org">https://example.org</a></p>',
+    ),
+    ("[a][b]", "<p>[a][b]</p>"),
+]
+
+
+def test_links_and_autolinks() -> None:
+    for source, expected in LINKS_AND_AUTOLINKS:
+        assert render(source) == expected, source
 
 
 def test_raw_html_is_escaped_never_passed_through() -> None:
@@ -136,22 +138,22 @@ def test_ampersand_entities_in_the_source_stay_literal() -> None:
     assert render("&amp; &lt;b&gt; &#60;") == "<p>&amp;amp; &amp;lt;b&amp;gt; &amp;#60;</p>"
 
 
-@pytest.mark.parametrize(
-    "target",
-    [
-        "javascript:alert(1)",
-        "JaVaScRiPt:alert(1)",
-        "data:text/html;base64,AAAA",
-        "vbscript:x",
-        "file:///etc/passwd",
-        "//evil.example/x",
-        "relative/path",
-    ],
+UNSAFE_LINK_TARGETS = (
+    "javascript:alert(1)",
+    "JaVaScRiPt:alert(1)",
+    "data:text/html;base64,AAAA",
+    "vbscript:x",
+    "file:///etc/passwd",
+    "//evil.example/x",
+    "relative/path",
 )
-def test_unsafe_link_targets_render_as_text_with_a_warning(target: str) -> None:
-    result = to_html(f"[click]({target})")
-    assert result.html == "<p>click</p>"
-    assert [w.code for w in result.warnings] == [Code.PROSE_LINK_SCHEME.value]
+
+
+def test_unsafe_link_targets_render_as_text_with_a_warning() -> None:
+    for target in UNSAFE_LINK_TARGETS:
+        result = to_html(f"[click]({target})")
+        assert result.html == "<p>click</p>", target
+        assert [w.code for w in result.warnings] == [Code.PROSE_LINK_SCHEME.value], target
 
 
 def test_a_scheme_split_by_whitespace_never_becomes_an_anchor() -> None:
@@ -171,24 +173,25 @@ def test_unsafe_autolink_stays_text() -> None:
     assert [w.code for w in result.warnings] == [Code.PROSE_LINK_SCHEME.value]
 
 
-@pytest.mark.parametrize(
-    ("source", "mode", "expected"),
-    [
-        ("![alt text](https://example.org/a.png)", ImageMode.ALT, "<p>alt text</p>"),
-        ("![e](data:image/png;base64,AAAA)", ImageMode.ALT, "<p>e</p>"),
-        ("![](https://example.org/a.png)", ImageMode.ALT, "<p></p>"),
-        (
-            "![logo](https://example.org/a.png)",
-            ImageMode.KEEP,
-            '<p><img src="https://example.org/a.png" alt="logo"></p>',
-        ),
-        ("![logo](cid:logo1)", ImageMode.KEEP, '<p><img src="cid:logo1" alt="logo"></p>'),
-        ("![logo](http://example.org/a.png)", ImageMode.KEEP, "<p>logo</p>"),
-        ("![logo](data:image/svg+xml;base64,AAAA)", ImageMode.KEEP, "<p>logo</p>"),
-    ],
-)
-def test_images_degrade_to_alt_text_unless_kept_and_safe(source: str, mode: ImageMode, expected: str) -> None:
-    assert render(source, images=mode) == expected
+#: ``(markdown source, image mode, expected html)``, one row each.
+IMAGE_CASES: list[tuple[str, ImageMode, str]] = [
+    ("![alt text](https://example.org/a.png)", ImageMode.ALT, "<p>alt text</p>"),
+    ("![e](data:image/png;base64,AAAA)", ImageMode.ALT, "<p>e</p>"),
+    ("![](https://example.org/a.png)", ImageMode.ALT, "<p></p>"),
+    (
+        "![logo](https://example.org/a.png)",
+        ImageMode.KEEP,
+        '<p><img src="https://example.org/a.png" alt="logo"></p>',
+    ),
+    ("![logo](cid:logo1)", ImageMode.KEEP, '<p><img src="cid:logo1" alt="logo"></p>'),
+    ("![logo](http://example.org/a.png)", ImageMode.KEEP, "<p>logo</p>"),
+    ("![logo](data:image/svg+xml;base64,AAAA)", ImageMode.KEEP, "<p>logo</p>"),
+]
+
+
+def test_images_degrade_to_alt_text_unless_kept_and_safe() -> None:
+    for source, mode, expected in IMAGE_CASES:
+        assert render(source, images=mode) == expected, f"{mode}: {source}"
 
 
 def test_options_heading_offset_soft_breaks_autolink() -> None:
@@ -255,21 +258,23 @@ def test_multibyte_input_is_counted_in_bytes() -> None:
         to_html("\u20ac" * 4, limits=limits)  # 12 bytes
 
 
-@pytest.mark.parametrize(
-    "source",
-    [
-        "> " * 5000 + "x",
-        "".join("  " * i + "- a\n" for i in range(100)),
-        "> - " * 50 + "x",
-        "x" * (UNTRUSTED_LIMITS.block_chars + 1),
-        "*a " * (UNTRUSTED_LIMITS.block_chars // 3 + 10),
-        "|a|b|\n|-|-|\n" + "|1|2|\n" * (UNTRUSTED_LIMITS.table_cells // 2),
-    ],
-    ids=["deep-quotes", "deep-lists", "quote-list", "long-paragraph", "long-emphasis", "huge-table"],
-)
-def test_pathological_input_is_refused_with_a_typed_limit_error(source: str) -> None:
-    with pytest.raises(LimitError):
-        to_html(source, limits=UNTRUSTED_LIMITS)
+PATHOLOGICAL_INPUTS = {
+    "deep-quotes": "> " * 5000 + "x",
+    "deep-lists": "".join("  " * i + "- a\n" for i in range(100)),
+    "quote-list": "> - " * 50 + "x",
+    "long-paragraph": "x" * (UNTRUSTED_LIMITS.block_chars + 1),
+    "long-emphasis": "*a " * (UNTRUSTED_LIMITS.block_chars // 3 + 10),
+    "huge-table": "|a|b|\n|-|-|\n" + "|1|2|\n" * (UNTRUSTED_LIMITS.table_cells // 2),
+}
+
+
+def test_pathological_input_is_refused_with_a_typed_limit_error() -> None:
+    for case_id, source in PATHOLOGICAL_INPUTS.items():
+        try:
+            to_html(source, limits=UNTRUSTED_LIMITS)
+        except LimitError:
+            continue
+        pytest.fail(f"{case_id}: no LimitError")
 
 
 def test_deep_emphasis_nesting_is_capped() -> None:
@@ -284,43 +289,29 @@ def test_quadratic_closer_patterns_hit_the_work_budget_not_the_clock() -> None:
         to_html("a* " * 5000, limits=limits)
 
 
-@pytest.mark.parametrize(
-    "source",
-    [
-        "[" * 1200,
-        "[a](" * 800,
-        "`" * 1200,
-        "` " * 1200,
-        "![" * 800,
-        "<" * 1200,
-        "\\" * 1200,
-        "*" * 1200,
-        "_a" * 600,
-        "~~" * 600,
-        "![a](b)" * 800,
-        "a  \n" * 1500,
-    ],
-    ids=[
-        "brackets",
-        "links",
-        "ticks",
-        "spaced-ticks",
-        "images",
-        "angles",
-        "backslashes",
-        "stars",
-        "underscores",
-        "tildes",
-        "image-run",
-        "hard-breaks",
-    ],
-)
-def test_degenerate_inline_input_terminates_with_output_or_a_typed_error(source: str) -> None:
-    try:
-        result = to_html(source)
-    except MdtyError:
-        return
-    assert "<script" not in result.html
+DEGENERATE_INLINE_INPUTS = {
+    "brackets": "[" * 1200,
+    "links": "[a](" * 800,
+    "ticks": "`" * 1200,
+    "spaced-ticks": "` " * 1200,
+    "images": "![" * 800,
+    "angles": "<" * 1200,
+    "backslashes": "\\" * 1200,
+    "stars": "*" * 1200,
+    "underscores": "_a" * 600,
+    "tildes": "~~" * 600,
+    "image-run": "![a](b)" * 800,
+    "hard-breaks": "a  \n" * 1500,
+}
+
+
+def test_degenerate_inline_input_terminates_with_output_or_a_typed_error() -> None:
+    for case_id, source in DEGENERATE_INLINE_INPUTS.items():
+        try:
+            result = to_html(source)
+        except MdtyError:
+            continue
+        assert "<script" not in result.html, case_id
 
 
 def test_nul_and_surrogates_never_reach_the_output() -> None:
