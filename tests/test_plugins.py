@@ -36,25 +36,26 @@ def timeline():
     return parse_file(FIXTURES / "timeline.mdty")
 
 
+STD_TARGETS = {
+    "mdty": "mdty.core",
+    "json": "mdty.data",
+    "csv": "mdty.data",
+    "md": "mdty.markdown",
+    "html": "mdty.web",
+    "reveal": "mdty.reveal",
+}
+
+
 def test_standard_plugins_and_the_targets_they_own():
-    """The registry's world: a minimal core, then the standard packs."""
+    """The registry's world: a minimal core, then the standard packs.
+
+    The suite's process-wide registry holds the standard packs only (``tests/conftest.py``: loading the entry-point
+    group costs ~0.8 G instructions and depends on what is installed); the registry a host really gets, publishers
+    included, is checked by ``test_load_entry_points_registers_what_the_workspace_publishes``.
+    """
     registry = default_registry()
-    ids = [p.info.id for p in registry.plugins()]
-    # Everything past the standard set arrived through the entry-point group (docsparse's document targets, the
-    # backoffice's design kinds): the count depends on what the workspace has installed, so the contract is that
-    # each one is a plugin of its own and none of them duplicates the standard set.
-    std = len(STD_PLUGINS)
-    assert ids[:std] == [plugin.info.id for plugin in STD_PLUGINS]
-    assert all(plugin_id not in {p.info.id for p in STD_PLUGINS} for plugin_id in ids[std:])
-    targets = registry.targets()
-    assert {target: owner for target, owner in targets.items() if owner != "mdty.docsparse"} == {
-        "mdty": "mdty.core",
-        "json": "mdty.data",
-        "csv": "mdty.data",
-        "md": "mdty.markdown",
-        "html": "mdty.web",
-        "reveal": "mdty.reveal",
-    }
+    assert [p.info.id for p in registry.plugins()] == [plugin.info.id for plugin in STD_PLUGINS]
+    assert registry.targets() == STD_TARGETS
     assert registry.problems() == []
 
 
@@ -311,15 +312,25 @@ def test_load_entry_points_registers_what_the_workspace_publishes():
     """The group is the only way a package brings targets of its own (docsparse's pdf/docx/xlsx, the backoffice's
     design kinds) — and which packages are installed is the *workspace's* business, never this library's.
 
-    So the assertions are on the contract: every loaded id registered a plugin, none is a duplicate, and a plugin
-    id may live in any namespace (``mdty.`` is the format's own packs, not a rule for a publisher).
+    So the assertions are on the contract, against the registry a host really gets (the standard packs, then every
+    publisher the workspace has installed): every loaded id registered a plugin, none is a duplicate and none repeats
+    a standard pack, the standard packs keep their own targets, every other target belongs to a loaded publisher,
+    and the whole registry is consistent (``problems() == []``). A plugin id may live in any namespace (``mdty.`` is
+    the format's own packs, not a rule for a publisher).
     """
     registry = PluginRegistry()
+    for plugin in STD_PLUGINS:
+        registry.register(plugin)
     loaded = registry.load_entry_points()
 
     assert loaded == list(dict.fromkeys(loaded))  # ids, no duplicates
-    registered = {plugin.info.id for plugin in registry.plugins()}
-    assert set(loaded) <= registered
+    ids = [plugin.info.id for plugin in registry.plugins()]
+    std_ids = [plugin.info.id for plugin in STD_PLUGINS]
+    assert ids == std_ids + loaded  # a publisher never repeats or displaces a standard pack
+    assert {target: owner for target, owner in registry.targets().items() if owner in std_ids} == STD_TARGETS
+    foreign = {target: owner for target, owner in registry.targets().items() if owner not in std_ids}
+    assert set(foreign.values()) <= set(loaded), foreign  # every other target belongs to a loaded publisher
+    assert registry.problems() == []
 
 
 def test_load_entry_points_skips_a_broken_publisher(monkeypatch: pytest.MonkeyPatch):

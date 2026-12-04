@@ -33,9 +33,10 @@ def standard_registry_only():
 
     ``default_registry()`` also loads the entry-point group, i.e. whatever packages the workspace publishes
     (docsparse's document targets, factszero's kind...): importing those costs ~0.8 G instructions in the first
-    test that asks, and makes every test depend on which packages happen to be installed. The contract of the
-    group itself is still pinned, against the real publishers, by the integration test
-    ``test_load_entry_points_registers_what_the_workspace_publishes``.
+    test that asks, and makes every test depend on which packages happen to be installed. What the default lane
+    gave up (a registry of the standard packs plus the real publishers, consistent: ``problems() == []``, every
+    non-standard target owned by a loaded publisher) is asserted by the integration test
+    ``test_load_entry_points_registers_what_the_workspace_publishes``, which builds that registry itself.
     """
     reset_registry()
     default_registry(load_plugins=False)
