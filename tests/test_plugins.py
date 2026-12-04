@@ -306,6 +306,7 @@ def test_third_party_plugin_concepts_join_the_taxonomy():
     assert registry.convert(parse_file(FIXTURES / "contacts.mdty"), "crypto") == "ok"
 
 
+@pytest.mark.integration  # imports every package the workspace publishes (~0.8 G instructions): not a unit
 def test_load_entry_points_registers_what_the_workspace_publishes():
     """The group is the only way a package brings targets of its own (docsparse's pdf/docx/xlsx, the backoffice's
     design kinds) — and which packages are installed is the *workspace's* business, never this library's.

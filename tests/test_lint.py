@@ -3,6 +3,12 @@ heuristics, and the generated-html screen. Library-level (the CLI surface is
 covered in `test_cli.py`, which owns the Typer import).
 """
 
+import sys
+import types
+from enum import StrEnum
+from typing import NamedTuple
+
+from bdutils_mdtyparse import lint as lint_module
 from bdutils_mdtyparse.codes import SecurityCode
 from bdutils_mdtyparse.language.parser import parse
 from bdutils_mdtyparse.lint import lint, lint_html
@@ -84,39 +90,54 @@ def test_regex_backtracking_heuristic_flags_shapes_not_safe_patterns():
 
 
 # ── lint_html ──────────────────────────────────────────────────────────────
+# The real docsparse screen is exercised in `test_lint_html.py` (integration: importing another package's
+# html screen costs ~0.5 G instructions); here its answer is a stand-in, so this module's own mapping stays unit-tested.
 
 
-def test_lint_html_flags_emitted_constructs_with_positions():
-    """The rendered-html findings are docsparse's canonical screen's codes
-    (`html.script.present`, `html.iframe.present`, `html.attr.event_handler`, `html.url.scheme`,
-    `html.src.remote`) — one vocabulary across the platform — with the
-    tokenizer's 1-based positions."""
-    html = '<p>hi</p>\n<img src=x onerror=alert(1)>\n<a href="javascript:x()">y</a>\n<iframe src="https://example.org"></iframe>\n'
-    issues = lint_html(html)
-    assert [(i.code, i.severity, i.line) for i in issues] == [
-        ("html.url.scheme", "warning", 2),  # src=x has no scheme (policy refuses it)
-        ("html.attr.event_handler", "error", 2),
-        ("html.url.scheme", "error", 3),
-        ("html.iframe.present", "error", 4),
-        ("html.src.remote", "warning", 4),
+def test_lint_html_maps_the_screen_findings_onto_issues(monkeypatch):
+    """Severity folds to error/warning, the code, message, location and 1-based position carry over, and a
+    finding outside the security family (the email lane's ``html.element.removed``) is dropped."""
+
+    class Code(StrEnum):
+        SCRIPT = "html.script.present"
+        SRC = "html.src.remote"
+        REMOVED = "html.element.removed"
+
+    class Finding(NamedTuple):
+        code: Code
+        severity: str
+        message: str
+        location: str | None
+        line: int | None
+        col: int | None
+
+    seen: list[str] = []
+
+    def screen_html(html: str) -> list[Finding]:
+        seen.append(html)
+        return [
+            Finding(Code.SCRIPT, "error", "a script", "script", 2, 1),
+            Finding(Code.REMOVED, "warning", "email only", None, 3, 1),
+            Finding(Code.SRC, "info", "remote", None, None, None),
+        ]
+
+    fake = types.ModuleType("bdutils_docsparse.htmlkit.screen")
+    fake.screen_html = screen_html
+    monkeypatch.setitem(sys.modules, "bdutils_docsparse.htmlkit.screen", fake)
+    monkeypatch.setattr(lint_module, "html_screen_available", lambda: True)
+
+    issues = lint_html("<p>x</p>")
+
+    assert seen == ["<p>x</p>"]
+    assert [(i.code, i.severity, i.line, i.col, i.message) for i in issues] == [
+        ("html.script.present", "error", 2, 1, "html.script.present: a script [script]"),
+        ("html.src.remote", "warning", None, None, "html.src.remote: remote"),
     ]
 
-    script = lint_html("<p>\n<script>x()</script>\n</p>")
-    assert [(i.code, i.severity, i.line) for i in script] == [("html.script.present", "error", 2)]
 
-
-def test_lint_html_ignores_escaped_text_that_looks_like_markup():
-    """The generated fragment's text content is escaped — a cell carrying
-    `onerror=` or a refused javascript: link lands there as *text*, harmless.
-    The canonical screen's tokenizer knows an attribute from text content,
-    so only the actual emitted constructs above count."""
-    html = "<table><tr><td>onerror=x and [click](javascript:alert(1)) and &lt;script&gt;</td></tr></table>"
-    assert lint_html(html) == []
-
-
-def test_lint_html_clean_fragment_is_clean():
-    html = '<p>hello <a href="https://example.org/x" rel="noopener noreferrer">source</a></p>'
-    assert lint_html(html) == []
+def test_lint_html_reports_nothing_without_docsparse(monkeypatch):
+    monkeypatch.setattr(lint_module, "html_screen_available", lambda: False)
+    assert lint_html('<script>x()</script><img src="javascript:x">') == []
 
 
 def test_the_screen_code_set_is_declared_in_the_shared_manifest() -> None:
