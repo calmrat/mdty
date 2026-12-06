@@ -2,9 +2,7 @@
 
 The prose engine never owns policy: link and image schemes, list bullets, the code-fence class and the
 document wrapper are the fields of one frozen :class:`ProseProfile`. :func:`default_profile` is the
-platform's copy defaults — the values docsparse's ``htmlkit`` shipped as ``markdown_policy.toml``
-before the engine moved here (plan §43 MD-P2); the data file and its models are deleted, so the
-numbers live in exactly one place.
+platform's copy defaults, in exactly one place.
 """
 
 from dataclasses import dataclass

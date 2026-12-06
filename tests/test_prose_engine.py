@@ -203,7 +203,7 @@ def test_options_heading_offset_soft_breaks_autolink() -> None:
         ProseOptions(heading_offset=6)
 
 
-def test_platform_copy_sample_renders_as_the_legacy_renderer_shapes_it() -> None:
+def test_platform_copy_sample_renders_as_paragraphs_and_one_list() -> None:
     source = (
         "Hi **Jane**,\n\nThree things:\n- first [link](https://example.org/a)\n• second\n- third\n\n"
         "Best,\nThe team\nhttps://example.org  hello@example.org"

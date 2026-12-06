@@ -1,7 +1,7 @@
 """Prose block parser: paragraphs, ATX headings, fenced code, quotes, lists, tables, rules.
 
 Line-oriented and recursive over containers (quote, list item) with a depth cap.  A list item continues only through indented
-lines (an unindented line after a list ends it, as the platform's legacy renderer does).  Not supported, by design:
+lines (an unindented line after a list ends it).  Not supported, by design:
 setext headings, indented code, HTML blocks (raw HTML is escaped as paragraph text), reference-style links,
 footnotes, task lists, hard-wrapped table cells.
 """
