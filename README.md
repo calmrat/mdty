@@ -362,7 +362,7 @@ python .setup/scripts/rebuild.py   # regenerate examples/_demo/ (see below)
 The default lane never touches a database, Docker or the network, and nothing in
 this package imports docsparse: its document targets arrive as an entry-point
 plugin, and `mdty lint`'s rendered-HTML screen is reached lazily (the CLI
-reports the skip). Run the suite in the workspace venv.
+reports the skip). Run the suite in the project's own venv (`uv run pytest`).
 
 ### The demo export
 

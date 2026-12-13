@@ -1,6 +1,6 @@
 [project]
 name = "bdutils-mdtyparse"
-version = "0.1.0-70"
+version = "0.1.0-71"
 description = "Typed Markdown (TMD) v1.0 parser — .mdty / .mdtyped structured data"
 readme = "README.md"
 requires-python = ">=3.15"
@@ -19,12 +19,13 @@ dependencies = [
 [project.scripts]
 mdty = "bdutils_mdtyparse.cli.app:app"
 
-# Resolve all bdutils-* deps against the monorepo workspace
-# members so a standalone `uv sync` inside this subproject gets them too.
+# The three bdutils foundation libs are sibling checkouts (the `bdutils`
+# repository beside this one), resolved editable so `uv sync` here installs
+# exactly the libs the shared workspace used to provide.
 [tool.uv.sources]
-bdutils-corezero = { workspace = true }
-bdutils-identityzero = { workspace = true }
-bdutils-checkszero = { workspace = true }
+bdutils-corezero = { path = "../bdutils/submodules/backend/libs/corezero", editable = true }
+bdutils-identityzero = { path = "../bdutils/submodules/backend/libs/identityzero", editable = true }
+bdutils-checkszero = { path = "../bdutils/submodules/backend/libs/checkszero", editable = true }
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
@@ -111,3 +112,21 @@ python-version = "3.15"
 possibly-missing-attribute = "error"
 possibly-unresolved-reference = "error"
 unused-ignore-comment = "error"
+
+[tool.bandit]
+# The repo carries its own bandit config (the pre-commit hook reads this file);
+# tests are excluded because fixture data is intentional, and B101 asserts are
+# idiomatic — see the bdutils root `[tool.bandit]` this copies.
+exclude_dirs = ["tests", "build", "dist", ".venv"]
+skips = [
+    "B101",  # assert_used — asserts are idiomatic internal invariants here
+    "B105",  # hardcoded_password_string — fixture tokens, not real secrets
+    "B110",  # try_except_pass — intentional swallow-and-continue
+    "B112",  # try_except_continue — intentional skip-failed-and-continue
+    "B311",  # pseudo-random — stdlib `random` for jitter/throttle, not crypto
+    "B324",  # hashlib md5 — content/dedup digests, not security hashing
+    "B404",  # import subprocess — list-args pattern (no shell)
+    "B603",  # subprocess review warning — fires on the safe list-args pattern
+    "B607",  # partial executable path — dev CLIs launched from PATH
+    "B608",  # hardcoded_sql_expressions — parameterized queries
+]

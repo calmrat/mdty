@@ -1,17 +1,19 @@
 # Agent guide — mdtyparse
 
-> **Core rules** (full set: [root agents.md](../../../../agents.md)): data/
+> **Core rules** (full set: [bdutils root agents.md](../bdutils/agents.md)): data/
 > artifacts under `~/.bdutils/<tenant>/` via `corezero.paths.tenant_root`;
 > one env-prefixed `pydantic-settings` class, every field defaulted (no
 > magic values); `<domain>.*` loggers; one base exception + clean CLI
 > boundary (no raw tracebacks); default suite hermetic and lean (the
 > `suite-under-5s` hook holds it to this repo's instruction budget; no test
 > touches a real database — heavier hermetic tests sit behind `pytest -m slow`); ruff/ty scope
-> `src/` only; commit here, then pin at the root; async-native, Python 3.15.
+> `src/` only; commit here (this repository is its own; bdutils consumes it as
+> a path dependency at `../mdty`); async-native, Python 3.15.
 
 ## Identity
 
-`submodules/backend/clients/mdtyparse` — Typed Markdown (TMD) v1.0 reference
+`mdty` repository (checked out beside the `bdutils` checkout, `../mdty` from
+it) — Typed Markdown (TMD) v1.0 reference
 implementation for `.mdty` / `.mdtyped` files: parser, validator, canonical
 writer and a plugin registry with converters (`json`, `csv`, `md`, `mdty`,
 `html`, `reveal`; `pdf`/`docx`/`xlsx` through docsparse's entry-point plugin).
@@ -31,7 +33,8 @@ CLI/library/presentation guide; `CHANGELOG.md` the phase history;
 
 ## Toolchain
 
-- Python >=3.15, uv workspace member (`uv sync` at the monorepo root). Deps:
+- Python >=3.15, a standalone uv project (`uv sync` here; the bdutils libs are
+  path sources into the sibling `bdutils` checkout). Deps:
   `bdutils-corezero` (paths/settings/logging), `bdutils-identityzero`
   (`slug_key` for html anchors), `typer` + `rich`, `pydantic-settings` (config
   only), `email-validator` (the `email` scalar), `loguru`. `language/` imports

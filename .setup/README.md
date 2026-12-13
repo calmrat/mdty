@@ -9,9 +9,9 @@ python3 (the workspace venv when it exists).
 | [`scripts/rebuild.py`](scripts/rebuild.py) | Exports every example into `examples/_demo/` in every static target (the clizero command over `bdutils_mdtyparse.tools.demo`; `serve-demo.sh` calls it) |
 | [`scripts/bump_version.py`](scripts/bump_version.py) | The shared pre-commit version bumper |
 
-The package's own setup lives at the repo root — `setup.sh` (also run by the
-monorepo's `setup.sh`) creates `~/.bdutils/mdtyparse/`, and `uv sync` at the
-monorepo root installs the CLI.
+The package's own setup lives at the repo root — `setup.sh` creates
+`~/.bdutils/mdtyparse/`, and `uv sync` here installs the CLI (its bdutils libs
+are path sources into the sibling `bdutils` checkout).
 
 ## Why the demo needs a server
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # mdtyparse setup — creates ~/.bdutils/mdtyparse data dirs and .env.example.
-# Self-contained and idempotent; also run by the monorepo root setup.sh.
+# Self-contained and idempotent.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
