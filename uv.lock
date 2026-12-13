@@ -172,7 +172,7 @@ wheels = [
 
 [[package]]
 name = "mdty"
-version = "0.1.0.post72"
+version = "0.1.0.post73"
 source = { editable = "." }
 dependencies = [
     { name = "bdutils-checkszero" },
