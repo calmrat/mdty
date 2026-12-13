@@ -22,7 +22,7 @@ wheels = [
 
 [[package]]
 name = "bdutils-checkszero"
-version = "0.1.0.post31"
+version = "0.1.0.post32"
 source = { editable = "../bdutils/submodules/backend/libs/checkszero" }
 
 [package.metadata]
@@ -37,7 +37,7 @@ dev = [
 
 [[package]]
 name = "bdutils-corezero"
-version = "0.1.0.post138"
+version = "0.1.0.post139"
 source = { editable = "../bdutils/submodules/backend/libs/corezero" }
 dependencies = [
     { name = "bdutils-identityzero" },
@@ -172,7 +172,7 @@ wheels = [
 
 [[package]]
 name = "mdty"
-version = "0.1.0.post71"
+version = "0.1.0.post72"
 source = { editable = "." }
 dependencies = [
     { name = "bdutils-checkszero" },

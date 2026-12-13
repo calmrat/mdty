@@ -1,6 +1,6 @@
 [project]
 name = "mdty"
-version = "0.1.0-72"
+version = "0.1.0-73"
 description = "Typed Markdown (TMD) v1.0 parser — .mdty / .mdtyped structured data"
 readme = "README.md"
 requires-python = ">=3.15"
