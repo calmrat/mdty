@@ -8,11 +8,11 @@ import types
 from enum import StrEnum
 from typing import NamedTuple
 
-from bdutils_mdtyparse import lint as lint_module
-from bdutils_mdtyparse.codes import SecurityCode
-from bdutils_mdtyparse.language.parser import parse
-from bdutils_mdtyparse.lint import lint, lint_html
-from bdutils_mdtyparse.validate import validate
+from mdty import lint as lint_module
+from mdty.codes import SecurityCode
+from mdty.language.parser import parse
+from mdty.lint import lint, lint_html
+from mdty.validate import validate
 
 HEADER = "> format: mdty\n> version: 1.0\n\n"
 
@@ -149,7 +149,7 @@ def test_the_screen_code_set_is_declared_in_the_shared_manifest() -> None:
     """
     from bdutils_checkszero import MANIFEST, Level, parse_label
 
-    from bdutils_mdtyparse.lint import _SCREEN_SECURITY_CODES
+    from mdty.lint import _SCREEN_SECURITY_CODES
 
     for code in _SCREEN_SECURITY_CODES:
         assert parse_label(code).area.value == "html"

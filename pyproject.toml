@@ -1,6 +1,6 @@
 [project]
-name = "bdutils-mdtyparse"
-version = "0.1.0-71"
+name = "mdty"
+version = "0.1.0-72"
 description = "Typed Markdown (TMD) v1.0 parser — .mdty / .mdtyped structured data"
 readme = "README.md"
 requires-python = ">=3.15"
@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-mdty = "bdutils_mdtyparse.cli.app:app"
+mdty = "mdty.cli.app:app"
 
 # The three bdutils foundation libs are sibling checkouts (the `bdutils`
 # repository beside this one), resolved editable so `uv sync` here installs
@@ -86,7 +86,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["bdutils_mdtyparse"]
+known-first-party = ["mdty"]
 
 [tool.ruff.lint.flake8-bugbear]
 # typer.Option()/typer.Argument() as an argument default is Typer's own required

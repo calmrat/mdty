@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from bdutils_mdtyparse.exceptions import MdtyTypeError
-from bdutils_mdtyparse.language.types import ScalarType, parse_type_spec
-from bdutils_mdtyparse.language.values import matches_regex
+from mdty.exceptions import MdtyTypeError
+from mdty.language.types import ScalarType, parse_type_spec
+from mdty.language.values import matches_regex
 
 
 def test_scalar():
@@ -137,7 +137,7 @@ def test_range_is_not_a_regex():
 
 def test_template_bodies_do_not_escape_enum_pipes():
     """A template line is one definition, not a table row: no escaping."""
-    from bdutils_mdtyparse import parse
+    from mdty import parse
 
     document = parse("```template(t)\nkind: enum(a|b|c) = a\n```\n")
     template = document.templates["t"]
@@ -146,7 +146,7 @@ def test_template_bodies_do_not_escape_enum_pipes():
 
 def test_dataset_header_cells_still_escape_enum_pipes():
     """In a table row the pipe is the cell delimiter, so it must escape."""
-    from bdutils_mdtyparse import parse
+    from mdty import parse
 
     document = parse("# T\n\n| kind: enum(a\\|b) |\n|---|\n| a |\n")
     assert document.datasets[0].columns[0].type_spec.enum == ("a", "b")
@@ -171,7 +171,7 @@ def test_duplicate_inline_fields_are_rejected():
 
 
 def test_duplicate_inline_values_are_rejected():
-    from bdutils_mdtyparse import parse
+    from mdty import parse
 
     with pytest.raises(MdtyTypeError, match="given twice"):
         parse("# T\n\n| p: {a: int} |\n|---|\n| {a: 1, a: 2} |\n")

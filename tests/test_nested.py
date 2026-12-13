@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import json
 
-from bdutils_mdtyparse import parse
-from bdutils_mdtyparse.plugins import default_registry
+from mdty import parse
+from mdty.plugins import default_registry
 
 DOC = """\
 > format: mdty

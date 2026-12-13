@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from bdutils_mdtyparse import parse, parse_file, validate
-from bdutils_mdtyparse.exceptions import MdtyParseError
-from bdutils_mdtyparse.language.models import to_jsonable
-from bdutils_mdtyparse.plugins import default_registry
+from mdty import parse, parse_file, validate
+from mdty.exceptions import MdtyParseError
+from mdty.language.models import to_jsonable
+from mdty.plugins import default_registry
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from bdutils_mdtyparse.exceptions import MdtyFileError, MdtyParseError
-from bdutils_mdtyparse.language.parser import parse, parse_file
-from bdutils_mdtyparse.language.sentinels import MISSING
+from mdty.exceptions import MdtyFileError, MdtyParseError
+from mdty.language.parser import parse, parse_file
+from mdty.language.sentinels import MISSING
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

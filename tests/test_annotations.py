@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from bdutils_mdtyparse.exceptions import MdtyTypeError
-from bdutils_mdtyparse.language.annotations import (
+from mdty.exceptions import MdtyTypeError
+from mdty.language.annotations import (
     Annotation,
     annotations_named,
     first_annotation,

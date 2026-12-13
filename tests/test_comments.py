@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from bdutils_mdtyparse.exceptions import MdtyParseError
-from bdutils_mdtyparse.language.parser import parse
+from mdty.exceptions import MdtyParseError
+from mdty.language.parser import parse
 
 DOCUMENT = """%% leading comment
 <!-- one-line block comment -->

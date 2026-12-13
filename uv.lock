@@ -82,51 +82,6 @@ dev = [
 ]
 
 [[package]]
-name = "bdutils-mdtyparse"
-version = "0.1.0.post70"
-source = { editable = "." }
-dependencies = [
-    { name = "bdutils-checkszero" },
-    { name = "bdutils-corezero" },
-    { name = "bdutils-identityzero" },
-    { name = "email-validator" },
-    { name = "loguru" },
-    { name = "pydantic" },
-    { name = "pydantic-settings" },
-    { name = "rich" },
-    { name = "typer" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "ruff" },
-    { name = "ty" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "bdutils-checkszero", editable = "../bdutils/submodules/backend/libs/checkszero" },
-    { name = "bdutils-corezero", editable = "../bdutils/submodules/backend/libs/corezero" },
-    { name = "bdutils-identityzero", editable = "../bdutils/submodules/backend/libs/identityzero" },
-    { name = "email-validator", specifier = ">=2.4.0" },
-    { name = "loguru", specifier = ">=0.8.0" },
-    { name = "pydantic", specifier = ">=2.14.4" },
-    { name = "pydantic-settings", specifier = ">=2.16.4" },
-    { name = "rich", specifier = ">=15.0.0" },
-    { name = "typer", specifier = ">=0.29.3" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "pytest-asyncio", specifier = ">=1.5.0" },
-    { name = "ruff", specifier = ">=0.17.6" },
-    { name = "ty", specifier = ">=1.2.0" },
-]
-
-[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -213,6 +168,51 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz", hash = "sha256:91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa", size = 242701, upload-time = "2026-11-10T16:18:30.467Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c9/31/5f0ac2f1a1c67423c995c731a11cd4ad05d081a2be969d74f868bdb9cc70/markdown_it_py-4.3.0-py3-none-any.whl", hash = "sha256:7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa", size = 96951, upload-time = "2026-11-10T16:18:28.975Z" },
+]
+
+[[package]]
+name = "mdty"
+version = "0.1.0.post71"
+source = { editable = "." }
+dependencies = [
+    { name = "bdutils-checkszero" },
+    { name = "bdutils-corezero" },
+    { name = "bdutils-identityzero" },
+    { name = "email-validator" },
+    { name = "loguru" },
+    { name = "pydantic" },
+    { name = "pydantic-settings" },
+    { name = "rich" },
+    { name = "typer" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "ruff" },
+    { name = "ty" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "bdutils-checkszero", editable = "../bdutils/submodules/backend/libs/checkszero" },
+    { name = "bdutils-corezero", editable = "../bdutils/submodules/backend/libs/corezero" },
+    { name = "bdutils-identityzero", editable = "../bdutils/submodules/backend/libs/identityzero" },
+    { name = "email-validator", specifier = ">=2.4.0" },
+    { name = "loguru", specifier = ">=0.8.0" },
+    { name = "pydantic", specifier = ">=2.14.4" },
+    { name = "pydantic-settings", specifier = ">=2.16.4" },
+    { name = "rich", specifier = ">=15.0.0" },
+    { name = "typer", specifier = ">=0.29.3" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "pytest-asyncio", specifier = ">=1.5.0" },
+    { name = "ruff", specifier = ">=0.17.6" },
+    { name = "ty", specifier = ">=1.2.0" },
 ]
 
 [[package]]

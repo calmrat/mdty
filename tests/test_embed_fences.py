@@ -5,8 +5,8 @@ from __future__ import annotations
 
 import pytest
 
-from bdutils_mdtyparse import parse, write_document
-from bdutils_mdtyparse.language.lexer import (
+from mdty import parse, write_document
+from mdty.language.lexer import (
     closes_code_fence,
     code_fence_open,
     count_line_breaks,

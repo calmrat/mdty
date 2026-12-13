@@ -9,9 +9,9 @@ from dataclasses import fields, replace
 
 import pytest
 
-from bdutils_mdtyparse.exceptions import LimitError, MdtyParseError, MdtyTypeError
-from bdutils_mdtyparse.language.embeds import Embed
-from bdutils_mdtyparse.language.limits import (
+from mdty.exceptions import LimitError, MdtyParseError, MdtyTypeError
+from mdty.language.embeds import Embed
+from mdty.language.limits import (
     TRUSTED_LIMITS,
     UNTRUSTED_LIMITS,
     Limit,

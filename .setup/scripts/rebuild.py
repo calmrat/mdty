@@ -18,7 +18,7 @@ The tree is generated, never authored (``examples/_demo/`` is git-ignored):
       README.md                    the index of what was written
       manifest.json                machine-readable: example, target, path, bytes
 
-The layout and the writing itself live in ``bdutils_mdtyparse.tools.demo`` (typed
+The layout and the writing itself live in ``mdty.tools.demo`` (typed
 and tested with the rest of the reference implementation); this script is the
 clizero-based command around it, and ``.setup/serve-demo.sh`` calls it.  Needs
 the workspace venv on ``PATH`` (``python``/``python3`` with the package
@@ -35,8 +35,8 @@ from bdutils_clizero.errors import make_clean_errors
 from bdutils_clizero.logging import configure_logging_level
 from bdutils_corezero.logging import get_logger
 
-from bdutils_mdtyparse import MdtyError
-from bdutils_mdtyparse.tools.demo import STATIC_TARGETS, available_targets, rebuild
+from mdty import MdtyError
+from mdty.tools.demo import STATIC_TARGETS, available_targets, rebuild
 
 REPO = Path(__file__).resolve().parents[2]
 EXAMPLES = REPO / "examples"
@@ -45,7 +45,7 @@ DEFAULT_OUT = EXAMPLES / "_demo"
 #: Kept as a constant so the default argument stays a literal (B008).
 TARGET_HELP = f"Target to export (repeatable); default {', '.join(STATIC_TARGETS)}"
 
-log = get_logger("mdtyparse.rebuild")
+log = get_logger("mdty.rebuild")
 clean_errors = make_clean_errors(MdtyError, OSError, log=log)
 
 app = typer.Typer(name="rebuild", help="Rebuild examples/_demo/ (every example per target).")

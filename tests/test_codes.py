@@ -14,13 +14,13 @@ from pathlib import Path
 
 from bdutils_checkszero import MANIFEST, ChecksDataError, Group, Level, parse_label
 
-from bdutils_mdtyparse.codes import LIMIT_CODE_PREFIX, Code, SecurityCode
-from bdutils_mdtyparse.language.limits import Limit
-from bdutils_mdtyparse.lint import SOURCE_RULES
+from mdty.codes import LIMIT_CODE_PREFIX, Code, SecurityCode
+from mdty.language.limits import Limit
+from mdty.lint import SOURCE_RULES
 
 SECURITY_CODES = frozenset(member.value for member in SecurityCode)
 
-#: Every code this package can put on an :class:`~bdutils_mdtyparse.validate.Issue` — the closed enums plus
+#: Every code this package can put on an :class:`~mdty.validate.Issue` — the closed enums plus
 #: the open limit family. The screen's ``html.*`` codes are docsparse's (``test_lint`` binds those).
 EMITTED = frozenset(
     {member.value for member in Code}

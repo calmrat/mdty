@@ -1,6 +1,6 @@
 """The prose engine: the supported subset, raw-HTML escaping, scheme policy, limits, determinism.
 
-Moved here with the engine (plan §43 MD-P2): these are mdtyparse's tests now, and docsparse's
+Moved here with the engine (plan §43 MD-P2): these are mdty's tests now, and docsparse's
 ``HTMLKIT_VERSION``-pinned goldens stay the guard that the move changed no output byte.
 """
 
@@ -8,10 +8,10 @@ from dataclasses import replace
 
 import pytest
 
-from bdutils_mdtyparse.codes import Code
-from bdutils_mdtyparse.exceptions import LimitError, MdtyError, MdtyParseError
-from bdutils_mdtyparse.language.limits import UNTRUSTED_LIMITS
-from bdutils_mdtyparse.prose import ImageMode, ProseOptions, SoftBreak, to_html, wrap_document
+from mdty.codes import Code
+from mdty.exceptions import LimitError, MdtyError, MdtyParseError
+from mdty.language.limits import UNTRUSTED_LIMITS
+from mdty.prose import ImageMode, ProseOptions, SoftBreak, to_html, wrap_document
 
 
 def render(source: str, **options: object) -> str:

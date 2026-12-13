@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from bdutils_mdtyparse.language.parser import parse_file
-from bdutils_mdtyparse.validate import validate
+from mdty.language.parser import parse_file
+from mdty.validate import validate
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -31,7 +31,7 @@ def test_nested_range_error():
 
 
 def test_enum_violation():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     text = """# T
 
@@ -45,7 +45,7 @@ def test_enum_violation():
 
 
 def test_required_null_error():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     text = """# T
 
@@ -59,7 +59,7 @@ def test_required_null_error():
 
 
 def test_required_missing_error():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     text = """# T
 
@@ -73,7 +73,7 @@ def test_required_missing_error():
 
 
 def test_count_mismatch_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     text = """# T
 
@@ -89,7 +89,7 @@ def test_count_mismatch_warning():
 
 
 def test_unknown_format_error():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     text = """# T
 
@@ -105,7 +105,7 @@ def test_unknown_format_error():
 
 
 def test_regex_violation():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     text = """# T
 
@@ -124,7 +124,7 @@ def test_regex_violation():
 
 
 def test_unknown_concept_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("> format: mdty\n> version: 1.0\n> @ui.nope\n\n# T\n\n| a: int |\n|--------|\n| 1      |\n")
     issues = validate(doc)
@@ -133,7 +133,7 @@ def test_unknown_concept_is_a_warning():
 
 
 def test_bad_enum_argument_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("# T\n\n| a: bool @ui.check(tone=loud) |\n|---|\n| true |\n")
     issues = validate(doc)
@@ -141,7 +141,7 @@ def test_bad_enum_argument_is_a_warning():
 
 
 def test_unknown_argument_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("# T\n\n| a: bool @ui.check(color=red) |\n|---|\n| true |\n")
     issues = validate(doc)
@@ -149,7 +149,7 @@ def test_unknown_argument_is_a_warning():
 
 
 def test_missing_required_argument_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("> @ui.table(rollup=union)\n\n# T\n\n| year: int |\n|---|\n| 2011 |\n")
     issues = validate(doc)
@@ -157,7 +157,7 @@ def test_missing_required_argument_is_a_warning():
 
 
 def test_known_arguments_validate_clean():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse(
         "> format: mdty\n> version: 1.0\n> @ui.table(group=year)\n\n"
@@ -167,12 +167,12 @@ def test_known_arguments_validate_clean():
 
 
 def test_taxonomy_can_be_injected():
-    from bdutils_mdtyparse.language.parser import parse
-    from bdutils_mdtyparse.vocabulary import build_taxonomy
+    from mdty.language.parser import parse
+    from mdty.vocabulary import build_taxonomy
 
     doc = parse("> format: mdty\n> version: 1.0\n> @acme.thing\n\n# T\n\n| a: int |\n|---|\n| 1 |\n")
     assert any("unknown concept" in i.message for i in validate(doc))
-    from bdutils_mdtyparse.vocabulary import Concept
+    from mdty.vocabulary import Concept
 
     taxonomy = build_taxonomy([("acme", Concept("acme.thing", "Thing"))])
     assert validate(doc, taxonomy=taxonomy) == []
@@ -184,7 +184,7 @@ def test_taxonomy_can_be_injected():
 
 
 def test_valid_timeline_block_validates_clean():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse(
         "# T\n\n| year: int | simd: bool @ui.check |\n|---|---|\n| 2013 | true |\n\n```timeline\nx: year\n```\n"
@@ -193,7 +193,7 @@ def test_valid_timeline_block_validates_clean():
 
 
 def test_unknown_block_type_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse(
         "> format: mdty\n> version: 1.0\n\n# T\n\n| a: int |\n|---|\n| 1 |\n\n```nope\nx: a\n```\n"
@@ -204,14 +204,14 @@ def test_unknown_block_type_is_a_warning():
 
 
 def test_block_property_that_names_no_column_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("# T\n\n| year: int |\n|---|\n| 2013 |\n\n```timeline\nx: nope\n```\n")
     assert any("no such column" in i.message for i in validate(doc))
 
 
 def test_block_unknown_property_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse(
         "# T\n\n| year: int | simd: bool @ui.check |\n|---|---|\n| 2013 | true |\n\n```timeline\nx: year\ncolour: red\n```\n"
@@ -220,14 +220,14 @@ def test_block_unknown_property_is_a_warning():
 
 
 def test_block_missing_required_property_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("# T\n\n| year: int |\n|---|\n| 2013 |\n\n```timeline\nmarker: year\n```\n")
     assert any("missing required property 'x'" in i.message for i in validate(doc))
 
 
 def test_annotation_column_argument_that_names_no_column_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("> @ui.table(group=nope)\n\n# T\n\n| year: int |\n|---|\n| 2013 |\n")
     assert any("no such column" in i.message for i in validate(doc))
@@ -239,7 +239,7 @@ def test_annotation_column_argument_that_names_no_column_is_a_warning():
 
 
 def test_the_data_shape_checks_are_quiet_when_the_bindings_fit():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse(
         "> format: mdty\n> version: 1.0\n\n"
@@ -255,7 +255,7 @@ def test_the_data_shape_checks_are_quiet_when_the_bindings_fit():
 
 
 def test_a_chart_series_that_is_not_numeric_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("# T\n\n| label: str |\n|---|\n| a |\n\n```chart-bar\nx: label\ny: label\n```\n")
     issues = validate(doc)
@@ -266,7 +266,7 @@ def test_a_chart_series_that_is_not_numeric_is_a_warning():
 
 
 def test_a_slide_fragment_that_is_not_bool_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse(
         "# T\n\n| title: str | step: str |\n|---|---|\n| a | one |\n\n"
@@ -278,7 +278,7 @@ def test_a_slide_fragment_that_is_not_bool_is_a_warning():
 
 
 def test_a_card_media_column_that_is_not_an_embed_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse(
         "> format: mdty\n> version: 1.0\n\n# T\n\n> @ui.cards(title=name, media=shot)\n\n"
@@ -291,7 +291,7 @@ def test_a_card_media_column_that_is_not_an_embed_is_a_warning():
 
 
 def test_ui_check_on_a_non_bool_column_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("# T\n\n| kind: enum(note\\|call) @ui.check |\n|---|\n| note |\n")
     assert any(
@@ -301,7 +301,7 @@ def test_ui_check_on_a_non_bool_column_is_a_warning():
 
 
 def test_a_timeline_lane_that_is_not_a_check_column_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse(
         "# T\n\n| year: int | arch: str | simd: bool @ui.check |\n|---|---|---|\n| 2013 | x86 | true |\n\n"
@@ -313,7 +313,7 @@ def test_a_timeline_lane_that_is_not_a_check_column_is_a_warning():
 
 
 def test_an_array_column_cannot_serve_a_single_value_binding():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("# T\n\n| label: str | ys: int |\n|---|---|\n| a | 1 |\n")
     assert validate(doc) == []  # nothing bound — the array rule is exercised below
@@ -324,7 +324,7 @@ def test_an_array_column_cannot_serve_a_single_value_binding():
 
 
 def test_a_marker_value_that_occurs_in_no_row_is_a_warning():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("# T\n\n| arch: str @ui.marker(value=arm64, shape=square) |\n|---|\n| x86 |\n| arm |\n")
     issues = [i for i in validate(doc) if i.code == "mdty.annotation.value_unused"]
@@ -334,14 +334,14 @@ def test_a_marker_value_that_occurs_in_no_row_is_a_warning():
 
 
 def test_a_value_the_enum_declares_is_not_reported_even_when_unused():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("# T\n\n| arch: enum(x86\\|arm) @ui.marker(value=arm, shape=square) |\n|---|\n| x86 |\n")
     assert validate(doc) == []
 
 
 def test_a_bound_glyph_column_is_checked_for_known_names():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse(
         "> format: mdty\n> version: 1.0\n\n# T\n\n```cards\ntitle: name\nicon: badge\n```\n\n"
@@ -353,7 +353,7 @@ def test_a_bound_glyph_column_is_checked_for_known_names():
 
 
 def test_a_bound_glyph_column_is_reported_once_when_also_annotated():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse(
         "> format: mdty\n> version: 1.0\n\n# T\n\n```cards\ntitle: name\nicon: badge\n```\n\n"
@@ -363,7 +363,7 @@ def test_a_bound_glyph_column_is_reported_once_when_also_annotated():
 
 
 def test_a_lanes_argument_checks_every_name_it_lists():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse(
         '> format: mdty\n> version: 1.0\n\n# T\n\n> @ui.timeline(x=year, lanes="simd,arch")\n\n'
@@ -380,7 +380,7 @@ def test_a_lanes_argument_checks_every_name_it_lists():
 
 def test_a_broken_regex_is_reported_once_not_per_row():
     """A typo'd pattern must not read as \"every cell is wrong\"."""
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     # Balanced brackets (so it *parses*), unbalanced group (so it cannot compile).
     doc = parse("# T\n\n| code: str [a(b] |\n|---|\n| aa |\n| bb |\n")
@@ -395,7 +395,7 @@ def test_a_broken_regex_is_reported_once_not_per_row():
 
 
 def test_a_malformed_count_is_kept_and_reported():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("> format: mdty\n> version: 1.0\n> count: two\n\n# T\n\n| a: int |\n|---|\n| 1 |\n")
     meta = doc.datasets[0].metadata
@@ -408,7 +408,7 @@ def test_a_malformed_count_is_kept_and_reported():
 
 
 def test_a_malformed_required_is_kept_and_reported():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("> format: mdty\n> version: 1.0\n> required: maybe\n\n# T\n\n| a: int |\n|---|\n| 1 |\n")
     meta = doc.datasets[0].metadata
@@ -419,14 +419,14 @@ def test_a_malformed_required_is_kept_and_reported():
 
 
 def test_duplicate_dataset_names_are_reported():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     doc = parse("# T\n\n| a: int |\n|---|\n| 1 |\n\n# T\n\n| b: int |\n|---|\n| 2 |\n")
     assert any("duplicate dataset name" in i.message for i in validate(doc))
 
 
 def test_an_empty_array_element_follows_the_cell_rules():
-    from bdutils_mdtyparse.language.parser import parse
+    from mdty.language.parser import parse
 
     # `a, , b` — the middle element is MISSING, so a required element type
     # reports it exactly like an empty cell (§4.6).

@@ -12,7 +12,7 @@ from dataclasses import replace
 
 import pytest
 
-from bdutils_mdtyparse import (
+from mdty import (
     UNTRUSTED_LIMITS,
     Limit,
     LimitError,
@@ -23,7 +23,7 @@ from bdutils_mdtyparse import (
     validate,
     write_document,
 )
-from bdutils_mdtyparse.language.limits import TRUSTED_LIMITS, ParseLimits
+from mdty.language.limits import TRUSTED_LIMITS, ParseLimits
 
 
 def tight(**bounds: int) -> ParseLimits:
@@ -95,7 +95,7 @@ def test_an_oversized_source_is_refused_unread_in_recover_mode_too():
 
 
 def test_a_file_over_the_byte_limit_is_refused_before_it_is_read(tmp_path):
-    from bdutils_mdtyparse import parse_file
+    from mdty import parse_file
 
     big = tmp_path / "big.mdty"
     big.write_text("# S\n" + "x" * 100, encoding="utf-8")
@@ -222,8 +222,8 @@ def test_strict_parse_still_raises_where_it_always_did():
 
 @pytest.mark.parametrize("payload", ["```", "````", "```\n```", "~~~", "```embed(md)\nx\n```"])
 def test_a_payload_that_looks_like_a_fence_cannot_close_or_open_anything(payload: str):
-    from bdutils_mdtyparse.language.embeds import Embed
-    from bdutils_mdtyparse.language.models import Dataset, Document
+    from mdty.language.embeds import Embed
+    from mdty.language.models import Dataset, Document
 
     section = Dataset(name="S", embeds=[Embed(syntax="md", content=payload, source="fence")])
     text = write_document(Document(datasets=[section]))

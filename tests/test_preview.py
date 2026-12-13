@@ -6,9 +6,9 @@ changed, exactly the element the page renders for it — so a patch replaces one
 
 from __future__ import annotations
 
-from bdutils_mdtyparse import parse
-from bdutils_mdtyparse.plugins import ConvertOptions, default_registry
-from bdutils_mdtyparse.preview import SECTION_TYPE, node_html, nodes, text
+from mdty import parse
+from mdty.plugins import ConvertOptions, default_registry
+from mdty.preview import SECTION_TYPE, node_html, nodes, text
 
 SOURCE = """> format: mdty
 > version: 1.1

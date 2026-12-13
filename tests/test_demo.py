@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from bdutils_mdtyparse.exceptions import MdtyError
-from bdutils_mdtyparse.tools.demo import (
+from mdty.exceptions import MdtyError
+from mdty.tools.demo import (
     ALL_TARGETS,
     DOCUMENT_TARGETS,
     STATIC_TARGETS,

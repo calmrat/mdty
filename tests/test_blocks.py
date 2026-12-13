@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from bdutils_mdtyparse.exceptions import MdtyParseError
-from bdutils_mdtyparse.language.parser import parse
-from bdutils_mdtyparse.plugins import default_registry
+from mdty.exceptions import MdtyParseError
+from mdty.language.parser import parse
+from mdty.plugins import default_registry
 
 DOCUMENT = """# Milestones
 
@@ -79,7 +79,7 @@ def test_duplicate_property_is_an_error():
 
 
 def test_block_is_exported_in_json():
-    from bdutils_mdtyparse.language.models import to_jsonable
+    from mdty.language.models import to_jsonable
 
     exported = to_jsonable(parse(DOCUMENT))[0]
     assert exported["blocks"] == [{"type": "timeline", "properties": {"x": "year", "marker": "arch"}}]

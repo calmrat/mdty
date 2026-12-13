@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# mdtyparse demo server — browse examples/_demo/ in a browser.
+# mdty demo server — browse examples/_demo/ in a browser.
 #
 # Why a server is needed: the html mirror links between pages *relatively* and
 # the panes let htmx fetch fragments, and a `file://` page treats every file as
@@ -28,7 +28,7 @@ OPEN=0
 
 usage() {
     cat <<'USAGE'
-mdtyparse demo server — browse examples/_demo/ over HTTP.
+mdty demo server — browse examples/_demo/ over HTTP.
 
   .setup/serve-demo.sh [--port N] [--rebuild] [--open]
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from bdutils_mdtyparse import (
+from mdty import (
     Prose,
     ProseKind,
     parse,
@@ -18,7 +18,7 @@ from bdutils_mdtyparse import (
     validate,
     write_document,
 )
-from bdutils_mdtyparse.language.models import Block, Embed, Include
+from mdty.language.models import Block, Embed, Include
 
 ROOT = Path(__file__).parent.parent
 CORPUS = Path(__file__).parent / "corpus"
@@ -266,7 +266,7 @@ def test_unicode_line_separators_stay_inside_their_line():
 
 
 def test_a_section_built_in_memory_writes_its_blocks_and_embeds_in_a_stable_order():
-    from bdutils_mdtyparse.language.models import Dataset, Document
+    from mdty.language.models import Dataset, Document
 
     section = Dataset(name="S", embeds=[Embed(syntax="md", content="x", source="fence")])
     section.blocks.append(Block(type="timeline", properties={"x": "a"}))

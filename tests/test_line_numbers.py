@@ -5,11 +5,11 @@ import pickle
 
 import pytest
 
-from bdutils_mdtyparse import MdtyParseError, MdtyTypeError, parse, to_jsonable, validate
-from bdutils_mdtyparse.language.lexer import position_in, split_row, split_row_spans
-from bdutils_mdtyparse.language.models import Column, Dataset, Document
-from bdutils_mdtyparse.language.types import ScalarType, TypeSpec
-from bdutils_mdtyparse.validate import Issue
+from mdty import MdtyParseError, MdtyTypeError, parse, to_jsonable, validate
+from mdty.language.lexer import position_in, split_row, split_row_spans
+from mdty.language.models import Column, Dataset, Document
+from mdty.language.types import ScalarType, TypeSpec
+from mdty.validate import Issue
 
 HEADER = "> format: mdty\n> version: 1.0\n\n"
 

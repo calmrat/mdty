@@ -6,8 +6,8 @@ import hashlib
 
 import pytest
 
-from bdutils_mdtyparse import DocMeta, parse, validate
-from bdutils_mdtyparse.language.reserved import RESERVED, reserved_dataset
+from mdty import DocMeta, parse, validate
+from mdty.language.reserved import RESERVED, reserved_dataset
 
 BLOB = "blob:" + hashlib.sha256(b"x").hexdigest()
 FACT = "urn:osslc:fact:abc123"
@@ -145,7 +145,7 @@ def test_a_fact_link_is_satisfied_by_a_row_in_the_facts_dataset():
 
 
 def test_an_overlong_link_target_is_refused():
-    from bdutils_mdtyparse import UNTRUSTED_LIMITS
+    from mdty import UNTRUSTED_LIMITS
 
     target = "https://example.org/" + "a" * UNTRUSTED_LIMITS.link_chars
     assert codes(f"# S\n\n[x]({target})\n", limits=UNTRUSTED_LIMITS) == ["mdty.link.length"]
@@ -169,7 +169,7 @@ def test_include_policy_deny_refuses_includes():
     ["include()", "include(a:b, only=)", "include(a:b, as=)", "include(a:b, only=X, only=Y)", "include"],
 )
 def test_a_malformed_include_is_a_parse_error(info: str):
-    from bdutils_mdtyparse import MdtyParseError
+    from mdty import MdtyParseError
 
     with pytest.raises(MdtyParseError):
         parse(f"# S\n\n```{info}\n```\n")
@@ -179,8 +179,8 @@ def test_a_malformed_include_is_a_parse_error(info: str):
 
 
 def test_a_reserved_dataset_built_in_memory_writes_and_validates_clean():
-    from bdutils_mdtyparse import write_document
-    from bdutils_mdtyparse.language.models import Document
+    from mdty import write_document
+    from mdty.language.models import Document
 
     section = reserved_dataset("mdty.provenance")
     section.rows.append(

@@ -16,8 +16,8 @@ import functools
 import re
 from pathlib import Path
 
-from bdutils_mdtyparse import Document, parse_file, validate
-from bdutils_mdtyparse.plugins import default_registry
+from mdty import Document, parse_file, validate
+from mdty.plugins import default_registry
 
 EXAMPLES = Path(__file__).parent.parent / "examples"
 EXAMPLE = EXAMPLES / "structured" / "web" / "simd-crypto-timeline.mdty"

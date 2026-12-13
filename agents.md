@@ -1,4 +1,4 @@
-# Agent guide — mdtyparse
+# Agent guide — mdty
 
 > **Core rules** (full set: [bdutils root agents.md](../bdutils/agents.md)): data/
 > artifacts under `~/.bdutils/<tenant>/` via `corezero.paths.tenant_root`;
@@ -17,7 +17,7 @@ it) — Typed Markdown (TMD) v1.0 reference
 implementation for `.mdty` / `.mdtyped` files: parser, validator, canonical
 writer and a plugin registry with converters (`json`, `csv`, `md`, `mdty`,
 `html`, `reveal`; `pdf`/`docx`/`xlsx` through docsparse's entry-point plugin).
-Package `bdutils_mdtyparse`, console script `mdty`. A local file format: no
+Package `mdty`, console script `mdty`. A local file format: no
 network, no database, nothing org-scoped. Its one bdutils consumer today is the
 backoffice design package (declared in the app's `pyproject.toml`), which reads
 and writes documents with the library's own model (`Document`/`Dataset`/`Embed`,
@@ -41,9 +41,9 @@ CLI/library/presentation guide; `CHANGELOG.md` the phase history;
   only stdlib + `email_validator`. docsparse is an optional peer — its document targets arrive as a plugin
   through the entry-point group, and `lint_html` imports its screen lazily — never a declared dependency.
 - Settings: `MdtySettings` (`config.py`, prefix `MDTY_`: `MDTY_LOG_LEVEL`,
-  `MDTY_LOGS_DIR`); home `~/.bdutils/mdtyparse` via `tenant_root`; `setup.sh`
+  `MDTY_LOGS_DIR`); home `~/.bdutils/mdty` via `tenant_root`; `setup.sh`
   creates `logs/` + `config/.env.example`. The `mdty` callback configures
-  logging: global `--verbose` = DEBUG, rotating DEBUG file `mdtyparse.log`.
+  logging: global `--verbose` = DEBUG, rotating DEBUG file `mdty.log`.
 - ruff + ty over `src/` only (tests excluded), in `pyproject.toml` — no
   standalone ruff.toml/ty.toml (they shadow it). ty promotes
   possibly-missing-attribute, possibly-unresolved-reference and
@@ -52,7 +52,7 @@ CLI/library/presentation guide; `CHANGELOG.md` the phase history;
   code). The default lane is hermetic — no database, Docker or network;
   `tests/conftest.py` points `MDTY_LOGS_DIR` at a tmp dir and clears the
   memoised settings. docsparse's document targets arrive as an entry-point plugin
-  (`bdutils_docsparse.mdty_plugin`, group `bdutils_mdtyparse.plugins`) — this package never imports docsparse;
+  (`bdutils_docsparse.mdty_plugin`, group `mdty.plugins`) — this package never imports docsparse;
   the one thing that does is `lint_html`, guarded by `html_screen_available()`. Hooks: ruff, bandit, `bump-version`
   (auto-increments the `-N` in `pyproject.toml`), `suite-under-5s`.
 

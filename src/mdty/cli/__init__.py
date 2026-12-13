@@ -1,0 +1,1 @@
+"""mdty CLI package."""

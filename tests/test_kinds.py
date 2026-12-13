@@ -6,10 +6,10 @@ from dataclasses import dataclass
 
 import pytest
 
-from bdutils_mdtyparse import parse
-from bdutils_mdtyparse.codes import Code
-from bdutils_mdtyparse.exceptions import MdtyError
-from bdutils_mdtyparse.kinds import (
+from mdty import parse
+from mdty.codes import Code
+from mdty.exceptions import MdtyError
+from mdty.kinds import (
     GENERIC_KIND_ID,
     KIND_KEY,
     KIND_VERSION_KEY,
@@ -21,10 +21,10 @@ from bdutils_mdtyparse.kinds import (
     document_kind_version,
     kind_skeleton,
 )
-from bdutils_mdtyparse.plugins import PluginInfo, PluginRegistry, SimplePlugin, Syntax, default_registry
-from bdutils_mdtyparse.plugins.core import GENERIC
-from bdutils_mdtyparse.validate import validate
-from bdutils_mdtyparse.vocabulary import Param, ParamKind
+from mdty.plugins import PluginInfo, PluginRegistry, SimplePlugin, Syntax, default_registry
+from mdty.plugins.core import GENERIC
+from mdty.validate import validate
+from mdty.vocabulary import Param, ParamKind
 
 MEETING = DocumentKind(
     id="meeting",

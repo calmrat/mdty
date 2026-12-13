@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from bdutils_mdtyparse.codes import Severity
-from bdutils_mdtyparse.language.issue import Issue
+from mdty.codes import Severity
+from mdty.language.issue import Issue
 
 
 def _issue(severity: str = Severity.WARNING, *, row: int | None = None, **kwargs: object) -> Issue:

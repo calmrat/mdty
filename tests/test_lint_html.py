@@ -7,7 +7,7 @@ collaborator of this one — so these three tests run in the integration lane (l
 
 import pytest
 
-from bdutils_mdtyparse.lint import lint_html
+from mdty.lint import lint_html
 
 pytestmark = pytest.mark.integration
 

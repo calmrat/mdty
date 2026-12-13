@@ -839,7 +839,7 @@ is additive and never breaks a v1.0 document (§10).
 `mdty convert --to mdty` writes a document back out in canonical source form;
 parsing the output yields the same document (comments excepted — they are
 guidance for readers, not data). The reference writer
-(`bdutils_mdtyparse.language.writer.write_document`) fixes the details so that two
+(`mdty.language.writer.write_document`) fixes the details so that two
 equivalent documents serialise identically:
 
 - the metadata blockquote comes first, with keys in a fixed order
@@ -947,7 +947,7 @@ annotations (§10.1), the fenced block/embed form (§10.3, §10.5) and templates
 (§10.6). **Everything else is a plugin.** Vocabulary, formats, components and
 converters are *declared*, not hardcoded, and the built-ins register through
 exactly the same registry as third-party code (entry-point group
-`bdutils_mdtyparse.plugins`).
+`mdty.plugins`).
 
 A plugin contributes any combination of four kinds of declaration:
 
@@ -1110,7 +1110,7 @@ numbers compared component-wise, with missing components read as zero —
 in the file format (§5.1).
 
 The registry refuses a plugin whose range does not cover this build's
-protocol version (`bdutils_mdtyparse.protocol.PROTOCOL_VERSION`), and skips
+protocol version (`mdty.protocol.PROTOCOL_VERSION`), and skips
 an out-of-range third-party entry point with a logged reason instead of
 taking the CLI down. `mdty version` prints each plugin's declared range.
 
@@ -1502,9 +1502,9 @@ build ships with is `mdty.docsparse` — `pdf`, `docx` and `xlsx`, which hand th
 document → md (the §10.2 hand-off) → docsparse's in-memory renderer → bytes
 ```
 
-It is **docsparse that publishes it**, through the entry-point group `bdutils_mdtyparse.plugins` (declared in
+It is **docsparse that publishes it**, through the entry-point group `mdty.plugins` (declared in
 *bdutils-docsparse*'s packaging metadata, attribute `bdutils_docsparse.mdty_plugin:PLUGIN`), and the registry
-loads it exactly like any third-party plugin: mdtyparse never imports docsparse, and the targets simply do not
+loads it exactly like any third-party plugin: mdty never imports docsparse, and the targets simply do not
 exist where docsparse is not installed. A plugin whose dependency is absent is the entry point's problem, not
 this package's — which is why there is no bridge registry here to keep in step.
 
@@ -1544,7 +1544,7 @@ the one output which is not self-contained by construction, and the reason
 `--standalone` is the default.
 
 **Demo export.** `.setup/scripts/rebuild.py` — a clizero CLI over
-`bdutils_mdtyparse.tools.demo` — writes every example to every target under
+`mdty.tools.demo` — writes every example to every target under
 `examples/_demo/`, which is generated and git-ignored:
 
 ```
@@ -1588,7 +1588,7 @@ metadata:
 nothing — a document that names no kind is unchecked, which is what most documents are).  A kind is *data*,
 never Python: a list of section specifications, so one generic pass validates every kind, and a consumer
 registers its own the way it registers everything else — `SimplePlugin(kinds=…)`, or the entry-point group
-`bdutils_mdtyparse.plugins`.  This build ships exactly one: **`generic`**, which requires nothing and allows
+`mdty.plugins`.  This build ships exactly one: **`generic`**, which requires nothing and allows
 anything, and exists so a converted artifact can say "I declare no shape of my own".
 
 A **section spec** names the section — plain (`Meeting`) or a glob on the dotted suffix (`Content.*`) — and
@@ -1599,7 +1599,7 @@ and allow extra columns beyond the ones it declares.  A kind also declares the m
 the annotation `Param` vocabulary: name, kind, required, choices), whether sections it does not name are
 allowed, and the converter targets that make sense for it (a hint for a UI, never a gate).
 
-**Checking is one data-driven pass** (`bdutils_mdtyparse.kinds.check_kind`, reached through `validate`, which
+**Checking is one data-driven pass** (`mdty.kinds.check_kind`, reached through `validate`, which
 resolves the document's own `kind:` unless the caller names one).  Its findings are labelled `mdty.kind.*`,
 their group and per-level severity decided by the checks manifest like every other label:
 
@@ -1653,7 +1653,7 @@ address them.  A document may switch the whole mechanism off with `> include_pol
 
 Parsing and validation never fetch anything (§15): the parser records the include, and validation checks the
 reference grammar, the `only=` names and the policy statically.  **Resolving is the host's seam**, and it is
-explicit — `bdutils_mdtyparse.includes.expand(document, resolver, *, limits, at, actor)`:
+explicit — `mdty.includes.expand(document, resolver, *, limits, at, actor)`:
 
 * the host passes a `Resolver` (`resolve(ref) -> Document | None`); `None` means *not mine* and expansion
   refuses the reference by name.  The reference is never a path the parser resolves itself — what `bundle:`
@@ -1682,7 +1682,7 @@ defaulting to the document's own directory), and `mdty format` re-emits a docume
 
 An editor does not re-render a page on every keystroke: it holds what it has and asks what changed.  That needs
 a **node list** and a way to render **one** node, both independent of the render options (theme, scheme, layout),
-and both owned by the document layer — `bdutils_mdtyparse.preview`:
+and both owned by the document layer — `mdty.preview`:
 
 * `nodes(document) -> tuple[PreviewNode, ...]` — every addressable node in document order.  A **section** node's
   `id` is the section's anchor and its `hash` is the content hash of *what the section itself owns* — its name,
@@ -2015,7 +2015,7 @@ implementation MUST or SHOULD respect.
 | RFC 5322 and RFC 6531 | `email` literals, SMTPUTF8 enabled (§3.4) |
 | CommonMark | the fence, table and blockquote shapes the grammar reuses (§8) |
 | Baseline 2024 (web-platform-dx) | the browser-feature floor of the html target (§10.13) |
-| `bdutils_mdtyparse.protocol` | this revision's machine-readable identity and `Support` (§10.4) |
+| `mdty.protocol` | this revision's machine-readable identity and `Support` (§10.4) |
 
 Where this document and the reference implementation disagree, this document
 wins — and the implementation has a bug.

@@ -8,13 +8,13 @@ from pathlib import Path
 
 import pytest
 
-from bdutils_mdtyparse import parse
-from bdutils_mdtyparse.language.embeds import Embed
-from bdutils_mdtyparse.language.models import Column, Dataset, Document, Metadata, to_jsonable
-from bdutils_mdtyparse.language.sentinels import MISSING, NA, UNKNOWN
-from bdutils_mdtyparse.language.types import ScalarType, TypeSpec
-from bdutils_mdtyparse.language.writer import write_document
-from bdutils_mdtyparse.plugins import default_registry
+from mdty import parse
+from mdty.language.embeds import Embed
+from mdty.language.models import Column, Dataset, Document, Metadata, to_jsonable
+from mdty.language.sentinels import MISSING, NA, UNKNOWN
+from mdty.language.types import ScalarType, TypeSpec
+from mdty.language.writer import write_document
+from mdty.plugins import default_registry
 
 FIXTURES = Path(__file__).parent / "fixtures"
 EXAMPLE = Path(__file__).parent.parent / "examples" / "structured" / "web" / "simd-crypto-timeline.mdty"

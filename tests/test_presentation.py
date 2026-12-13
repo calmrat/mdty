@@ -7,16 +7,16 @@ from pathlib import Path
 
 import pytest
 
-from bdutils_mdtyparse import parse, validate
-from bdutils_mdtyparse.language.models import to_jsonable
-from bdutils_mdtyparse.language.writer import write_document
-from bdutils_mdtyparse.plugins import ConvertOptions, PluginRegistry, default_registry
-from bdutils_mdtyparse.plugins.base import PluginInfo, SimplePlugin
-from bdutils_mdtyparse.plugins.std.html_render import CSS_BASELINE, HTMX_CDN
-from bdutils_mdtyparse.plugins.std.reveal import REVEAL_CDN
-from bdutils_mdtyparse.plugins.std.theme import CONTRAST_THEME, DEFAULT_THEME
-from bdutils_mdtyparse.protocol import Support
-from bdutils_mdtyparse.vocabulary.resources import (
+from mdty import parse, validate
+from mdty.language.models import to_jsonable
+from mdty.language.writer import write_document
+from mdty.plugins import ConvertOptions, PluginRegistry, default_registry
+from mdty.plugins.base import PluginInfo, SimplePlugin
+from mdty.plugins.std.html_render import CSS_BASELINE, HTMX_CDN
+from mdty.plugins.std.reveal import REVEAL_CDN
+from mdty.plugins.std.theme import CONTRAST_THEME, DEFAULT_THEME
+from mdty.protocol import Support
+from mdty.vocabulary.resources import (
     COLOR_TOKENS,
     ColorScheme,
     Emoji,

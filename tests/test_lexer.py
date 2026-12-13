@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from bdutils_mdtyparse.exceptions import MdtyParseError
-from bdutils_mdtyparse.language.lexer import (
+from mdty.exceptions import MdtyParseError
+from mdty.language.lexer import (
     count_unescaped_backticks,
     is_separator_row,
     is_table_row,

@@ -8,10 +8,10 @@ import uuid
 
 import pytest
 
-from bdutils_mdtyparse.exceptions import MdtyTypeError
-from bdutils_mdtyparse.language.sentinels import MISSING, NA, UNKNOWN
-from bdutils_mdtyparse.language.types import parse_type_spec
-from bdutils_mdtyparse.language.values import matches_regex, parse_cell
+from mdty.exceptions import MdtyTypeError
+from mdty.language.sentinels import MISSING, NA, UNKNOWN
+from mdty.language.types import parse_type_spec
+from mdty.language.values import matches_regex, parse_cell
 
 
 def test_null():

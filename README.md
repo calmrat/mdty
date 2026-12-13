@@ -1,4 +1,4 @@
-# mdtyparse
+# mdty
 
 Typed Markdown (TMD) **v1.0** parser — `.mdty` / `.mdtyped` structured data.
 
@@ -125,8 +125,8 @@ mdty plugins  list|info           # what is installed and what it contributes
 
 Every file command takes exactly **one** file (no shell globs). `mdty --verbose
 <command>` turns on DEBUG logging; `MDTY_LOG_LEVEL` sets the default level and
-`MDTY_LOGS_DIR` the directory of the rotating `mdtyparse.log` (default
-`~/.bdutils/mdtyparse/logs/`).
+`MDTY_LOGS_DIR` the directory of the rotating `mdty.log` (default
+`~/.bdutils/mdty/logs/`).
 
 `--to` accepts a target id, a **file extension** (`.html`) or a **MIME type**
 (`text/html`):
@@ -151,7 +151,7 @@ result again is byte-identical.
 row and canonical cells), so `mdty → md → mdty` keeps the datasets; the plain
 `--to md` is the renderer hand-off that drops the schema on purpose.
 `--to pdf`, `--to docx` and `--to xlsx` come from **docsparse**: it publishes
-the `mdty.docsparse` plugin through mdtyparse's entry-point group, so those
+the `mdty.docsparse` plugin through mdty's entry-point group, so those
 targets exist exactly when it is installed (write binaries with `--out`, and
 nothing touches disk on the way).
 
@@ -248,7 +248,7 @@ title: Revenue (€M)
 `chart-bar`, `chart-line` and `chart-donut` ship in `mdty.charts`; series
 colours are theme tokens, tooltips are native `<title>` elements, and a
 plugin adds a new chart type by declaring a block and reusing the shared
-scales/axis/legend primitives (`bdutils_mdtyparse.plugins.std.charts`).
+scales/axis/legend primitives (`mdty.plugins.std.charts`).
 
 ### Nested values
 
@@ -276,11 +276,11 @@ See [`examples/structured/nested.mdty`](examples/structured/nested.mdty).
 ## Library
 
 ```python
-from bdutils_mdtyparse import MISSING, UNKNOWN, NA, parse, parse_file, to_jsonable, validate
-from bdutils_mdtyparse.language import write_document
-from bdutils_mdtyparse.plugins import convert
-from bdutils_mdtyparse.protocol import PROTOCOL_VERSION, Support
-from bdutils_mdtyparse.vocabulary.resources import Resources, Theme
+from mdty import MISSING, UNKNOWN, NA, parse, parse_file, to_jsonable, validate
+from mdty.language import write_document
+from mdty.plugins import convert
+from mdty.protocol import PROTOCOL_VERSION, Support
+from mdty.vocabulary.resources import Resources, Theme
 
 doc = parse(text)  # Document(datasets=[...], templates={...}); parse_file(path) reads UTF-8 from disk
 issues = validate(doc)  # list[Issue] — errors and warnings
@@ -292,7 +292,7 @@ source = write_document(doc)  # canonical .mdty: to_jsonable(parse(source)) == t
 expression that does not parse); `parse_file` also raises `MdtyFileError`;
 `convert` raises `MdtyConversionError`; `validate` returns findings instead of
 raising. All derive from `MdtyError`. `lint(doc)` adds the source security
-rules (`SecurityCode`), and `bdutils_mdtyparse.report` is the one place the
+rules (`SecurityCode`), and `mdty.report` is the one place the
 findings become the platform's `CheckReport` (`report_of(issues, level=…)`) —
 the same shape `mdty lint --json` prints and every other checks surface uses.
 
@@ -306,7 +306,7 @@ Plugins register concepts (annotation vocabulary), syntaxes (id/MIME/extension
 / DSL), blocks (components with a property DSL and per-target renderers),
 document kinds (a declared shape validation checks a document against, §10.14)
 and converters — built-ins and third-party alike, the latter through the
-entry-point group `bdutils_mdtyparse.plugins`. Every plugin declares the
+entry-point group `mdty.plugins`. Every plugin declares the
 protocol range it works with — `PluginInfo(..., support=Support("1.0"))` for
 `>=1.0`, optionally pinned (`Support("1.0", pinned="1.0.0")` → `==1.0.0`) —
 and the registry refuses one that does not cover this build's

@@ -8,9 +8,9 @@ from dataclasses import replace
 
 import pytest
 
-from bdutils_mdtyparse import UNTRUSTED_LIMITS, LimitError, MdtyConversionError, parse
-from bdutils_mdtyparse.plugins import ConvertOptions, default_registry
-from bdutils_mdtyparse.plugins.std.html_render import UNTRUSTED_CSP
+from mdty import UNTRUSTED_LIMITS, LimitError, MdtyConversionError, parse
+from mdty.plugins import ConvertOptions, default_registry
+from mdty.plugins.std.html_render import UNTRUSTED_CSP
 
 #: A 1x1 transparent PNG.
 PNG = base64.b64encode(

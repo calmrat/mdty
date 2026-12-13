@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from bdutils_mdtyparse.language.richtext import Run, RunKind, is_safe_href, parse_inline, to_html, to_plain
+from mdty.language.richtext import Run, RunKind, is_safe_href, parse_inline, to_html, to_plain
 
 
 def test_plain_text_is_one_run():

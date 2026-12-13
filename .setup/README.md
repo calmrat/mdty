@@ -6,11 +6,11 @@ python3 (the workspace venv when it exists).
 | Script | What it does |
 |---|---|
 | [`serve-demo.sh`](serve-demo.sh) | Builds `examples/_demo/` if it is missing, then serves it on `http://127.0.0.1:8798/` (rebuild with `--rebuild`, pick a port with `--port`, open a browser with `--open`) |
-| [`scripts/rebuild.py`](scripts/rebuild.py) | Exports every example into `examples/_demo/` in every static target (the clizero command over `bdutils_mdtyparse.tools.demo`; `serve-demo.sh` calls it) |
+| [`scripts/rebuild.py`](scripts/rebuild.py) | Exports every example into `examples/_demo/` in every static target (the clizero command over `mdty.tools.demo`; `serve-demo.sh` calls it) |
 | [`scripts/bump_version.py`](scripts/bump_version.py) | The shared pre-commit version bumper |
 
 The package's own setup lives at the repo root — `setup.sh` creates
-`~/.bdutils/mdtyparse/`, and `uv sync` here installs the CLI (its bdutils libs
+`~/.bdutils/mdty/`, and `uv sync` here installs the CLI (its bdutils libs
 are path sources into the sibling `bdutils` checkout).
 
 ## Why the demo needs a server

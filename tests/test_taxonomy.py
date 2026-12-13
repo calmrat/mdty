@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from bdutils_mdtyparse.vocabulary import (
+from mdty.vocabulary import (
     Concept,
     ConceptStatus,
     Param,
@@ -129,7 +129,7 @@ def test_param_requires_a_value():
 
 def test_a_role_is_only_declared_on_column_parameters():
     """A role judges the column a COLUMN-kind value names; on another kind it could never fire."""
-    from bdutils_mdtyparse.plugins import default_registry
+    from mdty.plugins import default_registry
 
     registry = default_registry()
     params = [p for concept in registry.taxonomy for p in concept.params]
@@ -140,8 +140,8 @@ def test_a_role_is_only_declared_on_column_parameters():
 
 def test_the_roles_the_builtins_declare_are_the_documented_ones():
     """The expectations are data: a chart series is numeric, a lane / fragment / check is bool, media is an embed."""
-    from bdutils_mdtyparse.vocabulary import ColumnRole
-    from bdutils_mdtyparse.vocabulary.catalog import (
+    from mdty.vocabulary import ColumnRole
+    from mdty.vocabulary.catalog import (
         CARDS_PROPERTIES,
         CHART_PROPERTIES,
         PANES_PROPERTIES,

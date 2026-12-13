@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from bdutils_mdtyparse.cli.app import app
+from mdty.cli.app import app
 
 # The whole module drives the in-process Typer app (its import alone is ~1 s): integration tier.
 # It is also listed in `bdutils_integration_paths`, so the default lane never imports it.
@@ -239,11 +239,11 @@ def test_plugins_info_shows_protocol_support():
 
 
 def test_version_command():
-    from bdutils_mdtyparse.protocol import PROTOCOL_VERSION
+    from mdty.protocol import PROTOCOL_VERSION
 
     result = runner.invoke(app, ["version"])
     assert result.exit_code == 0
-    assert "mdtyparse" in result.stdout
+    assert "mdty" in result.stdout
     assert f"protocol: {PROTOCOL_VERSION}" in result.stdout
     assert "mdty.core 1.0 (protocol >=1.0)" in result.stdout
     assert f"mdty.web 1.0 (protocol =={PROTOCOL_VERSION})" in result.stdout
@@ -545,7 +545,7 @@ def test_a_settings_value_the_environment_cannot_satisfy_is_a_clean_usage_error(
     result = runner.invoke(app, ["version"], env={"MDTY_LOGS_DIR": "/etc"})
     assert result.exit_code == 2
     assert "Configuration error:" in result.stdout  # one line, no pydantic essay
-    assert "/etc" in result.stdout and "mdtyparse " not in result.stdout
+    assert "/etc" in result.stdout and "mdty " not in result.stdout
 
 
 def test_an_unknown_concept_status_is_a_usage_error():

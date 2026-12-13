@@ -1,4 +1,4 @@
-"""Shared fixtures and process hooks for the mdtyparse suite.
+"""Shared fixtures and process hooks for the mdty suite.
 
 What every test of this suite runs against (installed before the suite's first test, handed back after its last):
 
@@ -10,7 +10,7 @@ What every test of this suite runs against (installed before the suite's first t
   non-standard target owned by a loaded publisher) is asserted by the integration test
   ``test_load_entry_points_registers_what_the_workspace_publishes``, which builds it itself.
 * **An isolated log directory.** The CLI installs a rotating DEBUG log under ``settings.logs_dir``, which defaults
-  to the real tenant home (``~/.bdutils/mdtyparse/logs``). Anything that invokes the CLI would create directories
+  to the real tenant home (``~/.bdutils/mdty/logs``). Anything that invokes the CLI would create directories
   and log files in the developer's home, and the result would depend on whatever that machine's config says.
   Pointing ``MDTY_LOGS_DIR`` at a temp dir keeps the suite isolated and deterministic.
 
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import pytest
 
-from bdutils_mdtyparse.plugins.registry import default_registry, reset_registry
+from mdty.plugins.registry import default_registry, reset_registry
 
 _TESTS_DIR = Path(__file__).resolve().parent
 _LOGS_DIR_ENV = "MDTY_LOGS_DIR"
@@ -63,7 +63,7 @@ def _forget_cli_settings() -> None:
 
     A lookup in ``sys.modules`` rather than an import: a process that never imported the CLI pays nothing.
     """
-    cli_settings = sys.modules.get("bdutils_mdtyparse.cli.settings")
+    cli_settings = sys.modules.get("mdty.cli.settings")
     if cli_settings is not None:
         cli_settings._settings_cache = None
 
@@ -113,7 +113,7 @@ def mdty_cli():
     """
     from typer.testing import CliRunner
 
-    from bdutils_mdtyparse.cli.app import app
+    from mdty.cli.app import app
 
     runner = CliRunner()
     return lambda args: runner.invoke(app, args)

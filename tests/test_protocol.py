@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from bdutils_mdtyparse.plugins import PluginRegistry, default_registry
-from bdutils_mdtyparse.plugins.base import PluginInfo, SimplePlugin
-from bdutils_mdtyparse.protocol import PROTOCOL_VERSION, Support, version_key
+from mdty.plugins import PluginRegistry, default_registry
+from mdty.plugins.base import PluginInfo, SimplePlugin
+from mdty.protocol import PROTOCOL_VERSION, Support, version_key
 
 # ---------------------------------------------------------------------------
 # Support values
@@ -103,7 +103,7 @@ def test_registry_refuses_a_malformed_range():
 
 
 def test_entry_point_plugins_are_skipped_when_incompatible(monkeypatch):
-    from bdutils_mdtyparse.plugins import registry as registry_module
+    from mdty.plugins import registry as registry_module
 
     class _Entry:
         def __init__(self, plugin: SimplePlugin) -> None:

@@ -12,11 +12,11 @@ import zlib
 
 import pytest
 
-from bdutils_mdtyparse import parse, validate
-from bdutils_mdtyparse.exceptions import MdtyParseError, MdtyTypeError
-from bdutils_mdtyparse.language.embeds import Embed
-from bdutils_mdtyparse.language.types import EmbedSpec, parse_type_spec
-from bdutils_mdtyparse.plugins import default_registry
+from mdty import parse, validate
+from mdty.exceptions import MdtyParseError, MdtyTypeError
+from mdty.language.embeds import Embed
+from mdty.language.types import EmbedSpec, parse_type_spec
+from mdty.plugins import default_registry
 
 SVG = '<svg xmlns="http://www.w3.org/2000/svg"><circle r="4"/></svg>'
 SVG_B64 = base64.b64encode(SVG.encode()).decode()

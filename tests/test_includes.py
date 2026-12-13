@@ -8,12 +8,12 @@ from pathlib import Path
 
 import pytest
 
-from bdutils_mdtyparse import parse, validate
-from bdutils_mdtyparse.exceptions import MdtyIncludeError
-from bdutils_mdtyparse.includes import FileResolver, Resolver, expand
-from bdutils_mdtyparse.language.limits import TRUSTED_LIMITS
-from bdutils_mdtyparse.language.reserved import PROVENANCE
-from bdutils_mdtyparse.language.writer import write_document
+from mdty import parse, validate
+from mdty.exceptions import MdtyIncludeError
+from mdty.includes import FileResolver, Resolver, expand
+from mdty.language.limits import TRUSTED_LIMITS
+from mdty.language.reserved import PROVENANCE
+from mdty.language.writer import write_document
 
 AT = datetime(2026, 1, 1, 12, 0, 0)
 

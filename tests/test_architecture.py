@@ -26,7 +26,7 @@ from pathlib import Path
 
 import pytest
 
-PACKAGE = Path(__file__).parent.parent / "src" / "bdutils_mdtyparse"
+PACKAGE = Path(__file__).parent.parent / "src" / "mdty"
 
 #: Root modules that are not part of any layer: the façade and the platform
 #: (``validate`` and ``lint`` are the checks; they sit here beside the
@@ -110,7 +110,7 @@ def _targets(module: Path, node: ast.ImportFrom) -> list[str]:
     """The layers an import statement reaches — by the module it names, not only by the dots."""
     if node.level == 0:
         # An absolute import of this package counts the same as the relative form.
-        if node.module is None or not node.module.startswith("bdutils_mdtyparse"):
+        if node.module is None or not node.module.startswith("mdty"):
             return []
         base: tuple[str, ...] = ()
         named = node.module.split(".")[1:]
@@ -195,7 +195,7 @@ def test_the_boundary_check_can_fail():
         ("from .. import vocabulary", "vocabulary"),
         ("from ..validate import validate", "root"),
         ("from .models import Document", "language"),
-        ("from bdutils_mdtyparse.cli.app import app", "cli"),
+        ("from mdty.cli.app import app", "cli"),
     ):
         node = ast.parse(source).body[0]
         assert isinstance(node, ast.ImportFrom)

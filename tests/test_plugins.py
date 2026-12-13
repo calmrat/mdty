@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from bdutils_mdtyparse.exceptions import MdtyConversionError
-from bdutils_mdtyparse.language.models import Block
-from bdutils_mdtyparse.language.parser import parse, parse_file
-from bdutils_mdtyparse.language.writer import write_column
-from bdutils_mdtyparse.plugins import (
+from mdty.exceptions import MdtyConversionError
+from mdty.language.models import Block
+from mdty.language.parser import parse, parse_file
+from mdty.language.writer import write_column
+from mdty.plugins import (
     BlockType,
     ConvertOptions,
     PluginInfo,
@@ -20,8 +20,8 @@ from bdutils_mdtyparse.plugins import (
     SyntaxKind,
     default_registry,
 )
-from bdutils_mdtyparse.plugins.std import STD_PLUGINS
-from bdutils_mdtyparse.vocabulary import Concept, Param, ParamKind
+from mdty.plugins.std import STD_PLUGINS
+from mdty.vocabulary import Concept, Param, ParamKind
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -66,7 +66,7 @@ def test_core_owns_nothing_but_the_format():
     a plugin, so a change that is not about the format cannot land in core
     without failing here first.
     """
-    from bdutils_mdtyparse.plugins.core import PLUGIN as core
+    from mdty.plugins.core import PLUGIN as core
 
     assert [syntax.id for syntax in core.syntaxes] == ["mdty"]
     assert set(core.converters) == {"mdty"}
@@ -347,7 +347,7 @@ def test_load_entry_points_skips_a_broken_publisher(monkeypatch: pytest.MonkeyPa
             return object()
 
     monkeypatch.setattr(
-        "bdutils_mdtyparse.plugins.registry.entry_points", lambda group: (Explodes(), NotAPlugin())
+        "mdty.plugins.registry.entry_points", lambda group: (Explodes(), NotAPlugin())
     )
     assert PluginRegistry().load_entry_points() == []  # one bad publisher never takes the registry down
 

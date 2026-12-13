@@ -7,16 +7,16 @@ from pathlib import Path
 
 import pytest
 
-from bdutils_mdtyparse import parse, validate
-from bdutils_mdtyparse.exceptions import MdtyConversionError
-from bdutils_mdtyparse.language.models import to_jsonable
-from bdutils_mdtyparse.language.writer import write_document
-from bdutils_mdtyparse.plugins import ConvertOptions, PluginRegistry, default_registry
-from bdutils_mdtyparse.plugins.base import PluginInfo, SimplePlugin
-from bdutils_mdtyparse.plugins.std import charts
-from bdutils_mdtyparse.plugins.std.theme import LAYOUTS
-from bdutils_mdtyparse.protocol import Support
-from bdutils_mdtyparse.vocabulary.resources import DEFAULT_LAYOUT_ID, Layout
+from mdty import parse, validate
+from mdty.exceptions import MdtyConversionError
+from mdty.language.models import to_jsonable
+from mdty.language.writer import write_document
+from mdty.plugins import ConvertOptions, PluginRegistry, default_registry
+from mdty.plugins.base import PluginInfo, SimplePlugin
+from mdty.plugins.std import charts
+from mdty.plugins.std.theme import LAYOUTS
+from mdty.protocol import Support
+from mdty.vocabulary.resources import DEFAULT_LAYOUT_ID, Layout
 
 EXAMPLES = Path(__file__).parent.parent / "examples"
 

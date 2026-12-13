@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# mdtyparse setup — creates ~/.bdutils/mdtyparse data dirs and .env.example.
+# mdty setup — creates ~/.bdutils/mdty data dirs and .env.example.
 # Self-contained and idempotent.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-HOME_DIR="${HOME}/.bdutils/mdtyparse"
+HOME_DIR="${HOME}/.bdutils/mdty"
 
 mkdir -p "${HOME_DIR}/logs" "${HOME_DIR}/config"
 
 if [[ ! -f "${HOME_DIR}/config/.env.example" ]]; then
   cat > "${HOME_DIR}/config/.env.example" <<'EOF'
-# mdtyparse runtime settings (MDTY_ prefix)
+# mdty runtime settings (MDTY_ prefix)
 MDTY_LOG_LEVEL=INFO
 EOF
 fi
 
-echo "mdtyparse: home data dir ready at ${HOME_DIR}"
-echo "mdtyparse: run 'uv sync' in ${ROOT} to install"
+echo "mdty: home data dir ready at ${HOME_DIR}"
+echo "mdty: run 'uv sync' in ${ROOT} to install"

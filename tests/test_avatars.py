@@ -8,13 +8,13 @@ from urllib.parse import unquote
 
 import pytest
 
-from bdutils_mdtyparse import parse, validate
-from bdutils_mdtyparse.plugins import ConvertOptions
-from bdutils_mdtyparse.plugins.base import PluginInfo, SimplePlugin
-from bdutils_mdtyparse.plugins.registry import PluginRegistry
-from bdutils_mdtyparse.plugins.std import STD_PLUGINS
-from bdutils_mdtyparse.plugins.std.avatars import host_of, initials_of, initials_svg
-from bdutils_mdtyparse.vocabulary.resources import (
+from mdty import parse, validate
+from mdty.plugins import ConvertOptions
+from mdty.plugins.base import PluginInfo, SimplePlugin
+from mdty.plugins.registry import PluginRegistry
+from mdty.plugins.std import STD_PLUGINS
+from mdty.plugins.std.avatars import host_of, initials_of, initials_svg
+from mdty.vocabulary.resources import (
     DEFAULT_AVATAR_CHAIN,
     Avatar,
     AvatarKind,
