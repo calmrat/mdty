@@ -104,7 +104,7 @@ def parse_include_info(info: str) -> tuple[str, tuple[str, ...], str | None]:
     """Parse ``include(<ref>[, only=A|B][, as=Name])`` into ``(ref, only, as_name)``.
 
     The reference is everything before the first ``, only=`` / ``, as=`` — it may itself contain
-    commas (``bundle:osslc-base@>=1,<2/units/header``). Raises :class:`MdtyParseError` on a missing
+    commas (``bundle:example-base@>=1,<2/units/header``). Raises :class:`MdtyParseError` on a missing
     reference, an unknown or repeated argument, or an empty ``only`` alternative.
     """
     match = _INCLUDE_RE.match(info.strip())

@@ -8,7 +8,7 @@ diffs and renders like any other.
 
 =================  ====================================================================
 ``mdty.provenance``  how the document came to be: who did what, when (append-only by convention)
-``mdty.facts``       a portable snapshot of the facts the prose cites by ``urn:osslc:fact:…`` link
+``mdty.facts``       a portable snapshot of the facts the prose cites by ``urn:<scope>:fact:…`` link
 ``mdty.mentions``    a snapshot of the people and organisations the prose mentions by URN link
 ``mdty.assets``      the inventory of ``blob:`` / embedded assets, for packaging
 =================  ====================================================================
@@ -36,8 +36,8 @@ ASSETS = "mdty.assets"
 #: The ``action`` column of the provenance dataset.
 PROVENANCE_ACTIONS = ("created", "derived", "edited", "imported", "converted", "approved", "rejected")
 
-#: The URN scope the platform's identities live in, and the kinds each reserved link may name.
-URN_SCOPE = "osslc"
+#: The URN scope the reserved link columns are validated against; consuming platforms substitute their own.
+URN_SCOPE = "mdty"
 FACT_URN_KIND = "fact"
 MENTION_URN_KINDS = ("person", "org")
 

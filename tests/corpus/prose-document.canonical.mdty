@@ -46,7 +46,7 @@ marker: closed
 
 ![Figure alt](blob:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef "A caption") {#fig-one}
 
-```include(bundle:osslc-base@>=1,<2/units/header, only=Slots|Parts, as=Header)
+```include(bundle:example-base@>=1,<2/units/header, only=Slots|Parts, as=Header)
 note: pinned for the refresh
 ```
 

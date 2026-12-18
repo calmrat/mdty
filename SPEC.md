@@ -1640,7 +1640,7 @@ A third grammar-owned fence, beside `embed(...)` (ยง10.5) and `template(...)` (ย
 document* and asks for its sections:
 
 ````
-```include(bundle:osslc-base@>=1,<2/units/header, only=Slots|Parts, as=Header)
+```include(bundle:example-base@>=1,<2/units/header, only=Slots|Parts, as=Header)
 note: pinned for the 2026 template refresh
 ```
 ````

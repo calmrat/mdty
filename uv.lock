@@ -31,8 +31,8 @@ source = { editable = "../bdutils/submodules/backend/libs/checkszero" }
 dev = [
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-asyncio", specifier = ">=1.5.0" },
-    { name = "ruff", specifier = ">=0.17.6" },
-    { name = "ty", specifier = ">=1.2.0" },
+    { name = "ruff", specifier = ">=0.17.8" },
+    { name = "ty", specifier = ">=1.5.0" },
 ]
 
 [[package]]
@@ -61,9 +61,9 @@ dev = [
     { name = "aiosqlite", specifier = ">=0.22.1" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-asyncio", specifier = ">=1.5.0" },
-    { name = "ruff", specifier = ">=0.17.6" },
+    { name = "ruff", specifier = ">=0.17.8" },
     { name = "sqlalchemy", specifier = ">=2.1.10" },
-    { name = "ty", specifier = ">=1.2.0" },
+    { name = "ty", specifier = ">=1.5.0" },
 ]
 
 [[package]]
@@ -77,8 +77,8 @@ source = { editable = "../bdutils/submodules/backend/libs/identityzero" }
 dev = [
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-asyncio", specifier = ">=1.5.0" },
-    { name = "ruff", specifier = ">=0.17.6" },
-    { name = "ty", specifier = ">=1.2.0" },
+    { name = "ruff", specifier = ">=0.17.8" },
+    { name = "ty", specifier = ">=1.5.0" },
 ]
 
 [[package]]

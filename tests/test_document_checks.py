@@ -10,8 +10,8 @@ from mdty import DocMeta, parse, validate
 from mdty.language.reserved import RESERVED, reserved_dataset
 
 BLOB = "blob:" + hashlib.sha256(b"x").hexdigest()
-FACT = "urn:osslc:fact:abc123"
-PERSON = "urn:osslc:person:def456"
+FACT = "urn:mdty:fact:abc123"
+PERSON = "urn:mdty:person:def456"
 
 
 def codes(text: str, **options) -> list[str]:
@@ -140,7 +140,7 @@ def test_a_host_can_register_more_schemes():
 
 
 def test_a_fact_link_is_satisfied_by_a_row_in_the_facts_dataset():
-    facts = f"\n# mdty.facts\n\n| urn: str [^urn:osslc:fact:.+$] | claim: str | source: str? | confidence: float? [0..1] |\n|---|---|---|---|\n| {FACT} | A claim | | 0.9 |\n"
+    facts = f"\n# mdty.facts\n\n| urn: str [^urn:mdty:fact:.+$] | claim: str | source: str? | confidence: float? [0..1] |\n|---|---|---|---|\n| {FACT} | A claim | | 0.9 |\n"
     assert codes(f"# S\n\n[claim]({FACT})\n{facts}") == []
 
 
@@ -184,7 +184,7 @@ def test_a_reserved_dataset_built_in_memory_writes_and_validates_clean():
 
     section = reserved_dataset("mdty.provenance")
     section.rows.append(
-        [1, "urn:osslc:person:abc", "created", __import__("datetime").datetime(2026, 1, 1), None, None, "x"]
+        [1, "urn:mdty:person:abc", "created", __import__("datetime").datetime(2026, 1, 1), None, None, "x"]
     )
     text = write_document(Document(datasets=[section]))
     assert text.startswith("# mdty.provenance")
@@ -230,7 +230,7 @@ def test_provenance_actions_are_an_enum():
 def test_the_document_keys_are_a_typed_view_over_the_metadata():
     meta = parse(
         "---\nformat: mdty\nversion: 1.1\ntitle: T\nkind: report\nkind_version: 3\nlang: en-GB\nauthors: A, B\n"
-        "created: 2026-10-05\ngenerator: osslc/1\nid: urn:osslc:mdty:x\nbase: doc:y\n---\n# S\n"
+        "created: 2026-10-05\ngenerator: mdty/1\nid: urn:mdty:mdty:x\nbase: doc:y\n---\n# S\n"
     ).meta
     assert meta == DocMeta(
         title="T",
@@ -239,8 +239,8 @@ def test_the_document_keys_are_a_typed_view_over_the_metadata():
         lang="en-GB",
         authors=("A", "B"),
         created="2026-10-05",
-        generator="osslc/1",
-        id="urn:osslc:mdty:x",
+        generator="mdty/1",
+        id="urn:mdty:mdty:x",
         base="doc:y",
     )
     assert meta.include_policy == "allow"
